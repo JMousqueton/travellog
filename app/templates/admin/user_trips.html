@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import mode_badge, status_badge, tag_chips with context %}
+{% block title %}{{ _("Administration") }} · {{ user.email }}{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <div>
+    <h2 class="h5 fw-bold mb-1">{{ user.email }}</h2>
+    <p class="small text-body-secondary mb-0">
+      {{ ngettext("%(num)s trajet", "%(num)s trajets", trip_count) }} · {{ total_km|distance }}
+      · {{ _("Inscription") }} {{ user.created_at|day }}
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm rounded-pill px-3" href="{{ url_for('admin.users') }}">
+    <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>{{ _("Utilisateurs") }}</a>
+</div>
+{% if rows %}
+{% macro trip_cells(trip, in_journey=False) %}
+  <td class="text-nowrap">
+    {{ trip.depart_date|day }}
+    {% if trip.is_round_trip %}<div class="small text-body-secondary">
+      <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>{{ trip.return_date|day }}</div>{% endif %}
+  </td>
+  <td {% if in_journey %}class="journey-leg-cell"{% endif %}>
+    <span class="fw-medium">{{ trip.origin_name }} <i class="fa-solid fa-arrow-right-long mx-1 text-body-tertiary" aria-hidden="true"></i>
+      <span class="visually-hidden">→</span> {{ trip.dest_name }}</span>
+    {% if not in_journey %}{{ status_badge(trip.status, trip.depart_date, trip.end_date) }}{% endif %}
+    <div class="small text-body-secondary">
+      {{ _("Aller-retour") if trip.is_round_trip else _("Aller simple") }}
+      {% if trip.carrier or trip.service_number %}· {{ trip.carrier or '' }} {{ trip.service_number or '' }}{% endif %}
+      {% if trip.countries %}· <span title="{{ trip.countries|map('country_name')|join(', ') }}">{{ trip.countries|map('flag')|join(' ') }}</span>{% endif %}
+      {% if trip.photos %}· <i class="fa-regular fa-image" aria-hidden="true"></i> {{ trip.photos|length }}{% endif %}
+      {% if trip.notes %}· <i class="fa-regular fa-note-sticky" aria-hidden="true" title="{{ _('Notes') }}"></i>{% endif %}
+    </div>
+    {{ tag_chips(trip.tags, link=False) }}
+  </td>
+  <td>{{ mode_badge(trip.transport_mode) }}</td>
+  <td class="text-nowrap text-end">{{ trip.total_distance_km|distance }}</td>
+  <td class="text-nowrap small text-body-secondary">{{ trip.created_at|day }}</td>
+{% endmacro %}
+<div class="card shadow-soft">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 trips-table">
+      <caption class="visually-hidden">{{ _("Voyages de %(email)s", email=user.email) }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ _("Date") }}</th>
+          <th scope="col">{{ _("Itinéraire") }}</th>
+          <th scope="col">{{ _("Mode") }}</th>
+          <th scope="col" class="text-end">{{ _("Distance") }}</th>
+          <th scope="col">{{ _("Ajouté le") }}</th>
+        </tr>
+      </thead>
+      {% for row in rows %}
+      {% if row.journey %}
+      {% set journey = row.journey %}
+      <tbody class="journey-group">
+        <tr class="journey-head">
+          <td class="text-nowrap">
+            {{ journey.start_date|day }}
+            {% if journey.end_date != journey.start_date %}<div class="small text-body-secondary">
+              <i class="fa-solid fa-flag-checkered me-1" aria-hidden="true"></i>{{ journey.end_date|day }}</div>{% endif %}
+          </td>
+          <td colspan="2">
+            <i class="fa-solid fa-route text-primary me-1" aria-hidden="true"></i>
+            <span class="fw-semibold">{{ journey.display_name }}</span>
+            {{ status_badge(journey.status, journey.start_date, journey.end_date) }}
+            <div class="small text-body-secondary">
+              {{ ngettext("%(num)s trajet", "%(num)s trajets", journey.legs|length) }}
+              {% if journey.name %} · {{ journey.route_label }}{% endif %}
+            </div>
+          </td>
+          <td class="text-nowrap text-end fw-semibold">{{ journey.total_distance_km|distance }}</td>
+          <td class="text-nowrap small text-body-secondary">{{ journey.created_at|day }}</td>
+        </tr>
+        {% for trip in journey.legs %}
+        <tr class="journey-leg">{{ trip_cells(trip, in_journey=True) }}</tr>
+        {% endfor %}
+      </tbody>
+      {% else %}
+      <tbody><tr>{{ trip_cells(row.trip) }}</tr></tbody>
+      {% endif %}
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state card shadow-soft py-5">
+  <div class="empty-illustration" aria-hidden="true"><i class="fa-solid fa-suitcase-rolling"></i></div>
+  <h2 class="h5">{{ _("Aucun voyage pour l'instant") }}</h2>
+</div>
+{% endif %}
+{% endblock %}

@@ -290,3 +290,31 @@ def test_admin_subscriptions_survives_stripe_error(app, client, db, monkeypatch)
     monkeypatch.setattr(stripe.Subscription, "list", boom)
     response = client.get("/admin/subscriptions")
     assert response.status_code == 200 and "Stripe ne répond pas" in response.text
+
+
+def test_admin_sees_a_users_trips(client, db, user, other_user):
+    from app.models import Journey
+
+    make_trip(user, dest_name="Lyon, France")
+    journey = Journey(user_id=user.id, name="Islande")
+    db.session.add(journey)
+    db.session.commit()
+    make_trip(user, dest_name="Reykjavik, Islande", journey_id=journey.id)
+    make_trip(other_user, dest_name="Berlin, Allemagne")
+    admin_client(client, db)
+    listing = client.get("/admin/").get_data(as_text=True)
+    assert f'/admin/users/{user.id}"' in listing
+    page = client.get(f"/admin/users/{user.id}")
+    assert page.status_code == 200
+    html = page.get_data(as_text=True)
+    assert user.email in html and "Lyon, France" in html and "Reykjavik" in html and "Islande" in html
+    assert "Berlin" not in html
+
+
+def test_user_trips_requires_admin(auth_client, db, other_user):
+    assert auth_client.get(f"/admin/users/{other_user.id}").status_code == 403
+
+
+def test_user_trips_unknown_user_404(client, db):
+    admin_client(client, db)
+    assert client.get("/admin/users/9999").status_code == 404

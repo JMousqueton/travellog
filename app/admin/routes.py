@@ -27,6 +27,20 @@ def users():
     return render_template("admin/users.html", rows=rows)
 
 
+@bp.route("/users/<int:user_id>")
+@admin_required
+def user_trips(user_id):
+    """Voyages et trajets d'un utilisateur, en lecture seule (support, vérification d'un import)."""
+    from ..trips.queries import list_trips
+    from ..trips.routes import SORTS, list_rows
+
+    user = _user_or_404(user_id)
+    trips = list_trips(user)
+    rows = sorted(list_rows(trips), key=SORTS["date_desc"], reverse=True)
+    return render_template("admin/user_trips.html", user=user, rows=rows, trip_count=len(trips),
+                           total_km=sum(t.total_distance_km or 0 for t in trips))
+
+
 @bp.route("/users/<int:user_id>/delete", methods=["POST"])
 @admin_required
 def delete_user(user_id):

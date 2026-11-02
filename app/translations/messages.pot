@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: travel VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-01 12:31+0000\n"
+"POT-Creation-Date: 2026-11-02 22:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,7 +29,7 @@ msgstr ""
 msgid "La requête envoyée n'a pas pu être traitée."
 msgstr ""
 
-#: app/__init__.py:120 app/admin/routes.py:101
+#: app/__init__.py:120 app/admin/routes.py:115
 msgid "Requête invalide"
 msgstr ""
 
@@ -83,95 +83,97 @@ msgstr ""
 msgid "Toutes les fonctions gratuites"
 msgstr ""
 
-#: app/admin/forms.py:9 app/auth/forms.py:62 app/templates/admin/users.html:59
+#: app/admin/forms.py:9 app/auth/forms.py:62 app/templates/admin/users.html:60
 #: app/trips/forms.py:67 app/trips/forms.py:105 app/trips/forms.py:111
 msgid "Enregistrer"
 msgstr ""
 
-#: app/admin/routes.py:38
+#: app/admin/routes.py:52
 msgid "Vous ne pouvez pas supprimer votre propre compte."
 msgstr ""
 
-#: app/admin/routes.py:45
+#: app/admin/routes.py:59
 #, python-format
 msgid ""
 "L'abonnement de %(email)s n'a pas pu être résilié : le compte n'a pas été"
 " supprimé."
 msgstr ""
 
-#: app/admin/routes.py:51
+#: app/admin/routes.py:65
 #, python-format
 msgid "Le compte %(email)s a été supprimé."
 msgstr ""
 
-#: app/admin/routes.py:68
+#: app/admin/routes.py:82
 msgid "Vous ne pouvez pas bloquer votre propre compte."
 msgstr ""
 
-#: app/admin/routes.py:72
+#: app/admin/routes.py:86
 #, python-format
 msgid "Le compte %(email)s est bloqué."
 msgstr ""
 
-#: app/admin/routes.py:73
+#: app/admin/routes.py:87
 #, python-format
 msgid "Le compte %(email)s est débloqué."
 msgstr ""
 
-#: app/admin/routes.py:84
+#: app/admin/routes.py:98
 #, python-format
 msgid "Premium offert à %(email)s."
 msgstr ""
 
-#: app/admin/routes.py:85
+#: app/admin/routes.py:99
 #, python-format
 msgid "Premium offert retiré à %(email)s."
 msgstr ""
 
-#: app/admin/routes.py:98
+#: app/admin/routes.py:112
 #, python-format
 msgid "Nom du profil public de %(email)s : %(name)s."
 msgstr ""
 
-#: app/admin/routes.py:99
+#: app/admin/routes.py:113
 #, python-format
 msgid "Profil public de %(email)s désactivé."
 msgstr ""
 
-#: app/admin/routes.py:153 app/templates/admin/subscriptions.html:9
+#: app/admin/routes.py:167 app/templates/admin/subscriptions.html:9
 msgid ""
 "Stripe ne répond pas : la liste des abonnements n'a pas pu être lue. "
 "Réessayez dans un instant."
 msgstr ""
 
-#: app/admin/routes.py:182
+#: app/admin/routes.py:196
 msgid "Paramètres enregistrés."
 msgstr ""
 
-#: app/admin/routes.py:256
+#: app/admin/routes.py:270
 #, python-format
 msgid "Réponse envoyée à %(email)s."
 msgstr ""
 
-#: app/admin/routes.py:272
+#: app/admin/routes.py:286
 msgid "Ticket fermé."
 msgstr ""
 
-#: app/admin/routes.py:272
+#: app/admin/routes.py:286
 msgid "Ticket rouvert."
 msgstr ""
 
-#: app/admin/routes.py:282
+#: app/admin/routes.py:296
 msgid "Vous recevrez un e-mail à chaque nouveau message de ticket."
 msgstr ""
 
-#: app/admin/routes.py:283
+#: app/admin/routes.py:297
 msgid "Vous ne recevrez plus d'e-mail pour les tickets."
 msgstr ""
 
 #: app/api/routes.py:126 app/api/routes.py:138
-#: app/templates/admin/users.html:117 app/templates/share/profile.html:39
-#: app/templates/share/trips.html:52 app/templates/trips/_stats_parts.html:65
+#: app/templates/admin/user_trips.html:10
+#: app/templates/admin/user_trips.html:69 app/templates/admin/users.html:118
+#: app/templates/share/profile.html:39 app/templates/share/trips.html:52
+#: app/templates/trips/_stats_parts.html:65
 #: app/templates/trips/_stats_parts.html:195 app/templates/trips/list.html:137
 #: app/templates/trips/stats.html:67 app/templates/trips/stats.html:84
 #, python-format
@@ -327,12 +329,12 @@ msgstr ""
 msgid "Envoyer le lien de confirmation"
 msgstr ""
 
-#: app/auth/forms.py:151 app/templates/admin/users.html:47
-#: app/templates/admin/users.html:49
+#: app/auth/forms.py:151 app/templates/admin/users.html:48
+#: app/templates/admin/users.html:50
 msgid "Nom du profil public"
 msgstr ""
 
-#: app/auth/forms.py:155 app/templates/admin/users.html:53
+#: app/auth/forms.py:155 app/templates/admin/users.html:54
 msgid ""
 "De 3 à 30 caractères : lettres sans accents, chiffres, tirets et "
 "soulignés, en commençant par une lettre ou un chiffre."
@@ -619,9 +621,9 @@ msgstr ""
 msgid "Réessayer"
 msgstr ""
 
-#: app/i18n.py:108 app/templates/share/profile.html:13
-#: app/templates/trips/calendar.html:69 app/templates/trips/list.html:179
-#: app/templates/trips/stats.html:45
+#: app/i18n.py:108 app/templates/admin/user_trips.html:90
+#: app/templates/share/profile.html:13 app/templates/trips/calendar.html:69
+#: app/templates/trips/list.html:179 app/templates/trips/stats.html:45
 msgid "Aucun voyage pour l'instant"
 msgstr ""
 
@@ -649,7 +651,7 @@ msgstr ""
 msgid "Ajouter un voyage"
 msgstr ""
 
-#: app/i18n.py:114 app/templates/admin/users.html:39
+#: app/i18n.py:114 app/templates/admin/users.html:40
 #: app/templates/trips/detail.html:32 app/templates/trips/list.html:147
 msgid "Modifier"
 msgstr ""
@@ -684,20 +686,23 @@ msgstr ""
 msgid "Retour"
 msgstr ""
 
-#: app/i18n.py:121 app/templates/share/trip.html:29
-#: app/templates/share/trips.html:38 app/templates/trips/_stats_parts.html:244
-#: app/templates/trips/detail.html:56 app/templates/trips/list.html:118
+#: app/i18n.py:121 app/templates/admin/user_trips.html:50
+#: app/templates/share/trip.html:29 app/templates/share/trips.html:38
+#: app/templates/trips/_stats_parts.html:244 app/templates/trips/detail.html:56
+#: app/templates/trips/list.html:118
 #: app/templates/trips/transport_stats.html:16
 msgid "Distance"
 msgstr ""
 
-#: app/i18n.py:122 app/templates/map.html:135 app/templates/share/trips.html:17
+#: app/i18n.py:122 app/templates/admin/user_trips.html:29
+#: app/templates/map.html:135 app/templates/share/trips.html:17
 #: app/templates/transfer/preview.html:59 app/templates/trips/list.html:61
 #: app/trips/forms.py:58
 msgid "Aller-retour"
 msgstr ""
 
-#: app/i18n.py:123 app/templates/map.html:135 app/templates/share/trips.html:17
+#: app/i18n.py:123 app/templates/admin/user_trips.html:29
+#: app/templates/map.html:135 app/templates/share/trips.html:17
 #: app/templates/trips/list.html:61 app/templates/trips/stats.html:31
 msgid "Aller simple"
 msgstr ""
@@ -1790,7 +1795,8 @@ msgstr ""
 msgid "J'ai déjà un compte"
 msgstr ""
 
-#: app/templates/admin/_nav.html:3 app/templates/admin/users.html:5
+#: app/templates/admin/_nav.html:3 app/templates/admin/user_trips.html:15
+#: app/templates/admin/users.html:5
 msgid "Utilisateurs"
 msgstr ""
 
@@ -2251,6 +2257,41 @@ msgstr ""
 msgid "Aucun ticket."
 msgstr ""
 
+#: app/templates/admin/user_trips.html:11 app/templates/admin/users.html:14
+msgid "Inscription"
+msgstr ""
+
+#: app/templates/admin/user_trips.html:33 app/templates/trips/detail.html:92
+#: app/templates/trips/list.html:64 app/trips/forms.py:14
+msgid "Notes"
+msgstr ""
+
+#: app/templates/admin/user_trips.html:44
+#, python-format
+msgid "Voyages de %(email)s"
+msgstr ""
+
+#: app/templates/admin/user_trips.html:47
+#: app/templates/billing/invoices.html:16 app/templates/share/trips.html:35
+#: app/templates/transfer/preview.html:43 app/templates/trips/list.html:115
+msgid "Date"
+msgstr ""
+
+#: app/templates/admin/user_trips.html:48 app/templates/trips/form.html:20
+#: app/templates/trips/list.html:116
+msgid "Itinéraire"
+msgstr ""
+
+#: app/templates/admin/user_trips.html:49 app/templates/share/trip.html:22
+#: app/templates/share/trips.html:37 app/templates/transfer/preview.html:45
+#: app/templates/trips/detail.html:40 app/templates/trips/list.html:117
+msgid "Mode"
+msgstr ""
+
+#: app/templates/admin/user_trips.html:51
+msgid "Ajouté le"
+msgstr ""
+
 #: app/templates/admin/users.html:9
 msgid "Liste des utilisateurs"
 msgstr ""
@@ -2259,110 +2300,117 @@ msgstr ""
 msgid "Profil public"
 msgstr ""
 
-#: app/templates/admin/users.html:14
-msgid "Inscription"
-msgstr ""
-
 #: app/templates/admin/users.html:17 app/templates/billing/invoices.html:20
 #: app/templates/trips/list.html:119
 msgid "Actions"
 msgstr ""
 
 #: app/templates/admin/users.html:25
-msgid "Admin"
+msgid "Voir les voyages"
 msgstr ""
 
 #: app/templates/admin/users.html:26
-msgid "Bloqué"
+msgid "Admin"
 msgstr ""
 
 #: app/templates/admin/users.html:27
+msgid "Bloqué"
+msgstr ""
+
+#: app/templates/admin/users.html:28
 #, python-format
 msgid "Abonné jusqu'au %(date)s"
 msgstr ""
 
-#: app/templates/admin/users.html:28
+#: app/templates/admin/users.html:29
 msgid "Premium offert"
 msgstr ""
 
-#: app/templates/admin/users.html:33 app/templates/admin/users.html:34
+#: app/templates/admin/users.html:34 app/templates/admin/users.html:35
 msgid "Profil masqué : compte bloqué"
 msgstr ""
 
-#: app/templates/admin/users.html:38
+#: app/templates/admin/users.html:39
 #, python-format
 msgid "Modifier le nom du profil public de %(email)s"
 msgstr ""
 
-#: app/templates/admin/users.html:54
+#: app/templates/admin/users.html:55
 msgid "Laissez vide pour désactiver le profil public."
 msgstr ""
 
-#: app/templates/admin/users.html:71
+#: app/templates/admin/users.html:68
+#, python-format
+msgid "%(num)s trajet de %(email)s"
+msgid_plural "%(num)s trajets de %(email)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/templates/admin/users.html:72
 #, python-format
 msgid "Retirer le Premium offert à %(email)s"
 msgstr ""
 
-#: app/templates/admin/users.html:72
+#: app/templates/admin/users.html:73
 #, python-format
 msgid "Offrir le Premium à %(email)s"
 msgstr ""
 
-#: app/templates/admin/users.html:74
+#: app/templates/admin/users.html:75
 msgid "Retirer le Premium offert"
 msgstr ""
 
-#: app/templates/admin/users.html:74
+#: app/templates/admin/users.html:75
 msgid "Offrir le Premium"
 msgstr ""
 
-#: app/templates/admin/users.html:82
+#: app/templates/admin/users.html:83
 msgid "Débloquer"
 msgstr ""
 
-#: app/templates/admin/users.html:83
+#: app/templates/admin/users.html:84
 #, python-format
 msgid "Débloquer le compte %(email)s"
 msgstr ""
 
-#: app/templates/admin/users.html:88
+#: app/templates/admin/users.html:89
 #, python-format
 msgid "Bloquer le compte %(email)s"
 msgstr ""
 
-#: app/templates/admin/users.html:88 app/templates/admin/users.html:108
+#: app/templates/admin/users.html:89 app/templates/admin/users.html:109
 msgid "Bloquer"
 msgstr ""
 
-#: app/templates/admin/users.html:96
+#: app/templates/admin/users.html:97
 msgid "Bloquer ce compte ?"
 msgstr ""
 
-#: app/templates/admin/users.html:99
+#: app/templates/admin/users.html:100
 msgid "Les sessions ouvertes sont fermées et la connexion est refusée."
 msgstr ""
 
-#: app/templates/admin/users.html:100
+#: app/templates/admin/users.html:101
 msgid ""
 "Le profil public, les liens de partage et le calendrier deviennent "
 "inaccessibles."
 msgstr ""
 
-#: app/templates/admin/users.html:101
+#: app/templates/admin/users.html:102
 msgid "Les e-mails transférés ne sont plus importés."
 msgstr ""
 
-#: app/templates/admin/users.html:103
+#: app/templates/admin/users.html:104
 msgid ""
 "Aucune donnée n'est supprimée : le compte peut être débloqué à tout "
 "moment."
 msgstr ""
 
-#: app/templates/admin/users.html:116
+#: app/templates/admin/users.html:117
 msgid "Supprimer ce compte ?"
 msgstr ""
 
-#: app/templates/admin/users.html:118
+#: app/templates/admin/users.html:119
 #, python-format
 msgid "Supprimer le compte %(email)s"
 msgstr ""
@@ -2846,7 +2894,7 @@ msgstr ""
 msgid "Importer / exporter"
 msgstr ""
 
-#: app/templates/admin/settings.html:20 app/templates/admin/users.html:27
+#: app/templates/admin/settings.html:20 app/templates/admin/users.html:28
 #: app/templates/base.html:178 app/templates/billing/index.html:2
 #: app/templates/billing/index.html:6 app/templates/billing/index.html:32
 #: app/templates/billing/invoices.html:7 app/templates/partials/footer.html:10
@@ -2863,8 +2911,8 @@ msgstr ""
 #: app/templates/admin/_nav.html:1 app/templates/admin/database.html:2
 #: app/templates/admin/jobs.html:2 app/templates/admin/settings.html:2
 #: app/templates/admin/subscriptions.html:2 app/templates/admin/ticket.html:3
-#: app/templates/admin/tickets.html:3 app/templates/admin/users.html:2
-#: app/templates/base.html:184
+#: app/templates/admin/tickets.html:3 app/templates/admin/user_trips.html:3
+#: app/templates/admin/users.html:2 app/templates/base.html:184
 msgid "Administration"
 msgstr ""
 
@@ -2890,8 +2938,8 @@ msgstr ""
 msgid "Cette action est définitive."
 msgstr ""
 
-#: app/templates/admin/settings.html:48 app/templates/admin/users.html:58
-#: app/templates/admin/users.html:106 app/templates/base.html:244
+#: app/templates/admin/settings.html:48 app/templates/admin/users.html:59
+#: app/templates/admin/users.html:107 app/templates/base.html:244
 #: app/templates/transfer/preview.html:73 app/templates/trips/form.html:157
 #: app/templates/trips/journey.html:29
 msgid "Annuler"
@@ -3016,11 +3064,6 @@ msgstr ""
 msgid ""
 "Paiement sécurisé par Stripe. Vos coordonnées bancaires ne transitent pas"
 " par %(site)s."
-msgstr ""
-
-#: app/templates/billing/invoices.html:16 app/templates/share/trips.html:35
-#: app/templates/transfer/preview.html:43 app/templates/trips/list.html:115
-msgid "Date"
 msgstr ""
 
 #: app/templates/billing/invoices.html:17 app/trips/forms.py:61
@@ -4394,12 +4437,6 @@ msgstr ""
 msgid "Voyage partagé"
 msgstr ""
 
-#: app/templates/share/trip.html:22 app/templates/share/trips.html:37
-#: app/templates/transfer/preview.html:45 app/templates/trips/detail.html:40
-#: app/templates/trips/list.html:117
-msgid "Mode"
-msgstr ""
-
 #: app/templates/share/trip.html:26 app/templates/trips/detail.html:53
 #: app/templates/trips/form.html:107
 msgid "Dates"
@@ -4972,11 +5009,6 @@ msgstr ""
 msgid "Fait partie du voyage"
 msgstr ""
 
-#: app/templates/trips/detail.html:92 app/templates/trips/list.html:64
-#: app/trips/forms.py:14
-msgid "Notes"
-msgstr ""
-
 #: app/templates/trips/detail.html:98
 msgid "Aucune note."
 msgstr ""
@@ -5093,10 +5125,6 @@ msgstr ""
 #: app/templates/trips/form.html:3 app/templates/trips/journey.html:3
 #: app/templates/trips/journey.html:7
 msgid "Modifier le voyage"
-msgstr ""
-
-#: app/templates/trips/form.html:20 app/templates/trips/list.html:116
-msgid "Itinéraire"
 msgstr ""
 
 #: app/templates/trips/form.html:47

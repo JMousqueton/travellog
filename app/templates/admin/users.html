@@ -21,7 +21,8 @@
         {% for user, trip_count in rows %}
         <tr>
           <td>
-            {{ user.email }}
+            <a class="text-decoration-none" href="{{ url_for('admin.user_trips', user_id=user.id) }}"
+               title="{{ _('Voir les voyages') }}">{{ user.email }}</a>
             {% if user.is_admin %}<span class="badge text-bg-primary ms-1">{{ _("Admin") }}</span>{% endif %}
             {% if user.is_blocked %}<span class="badge text-bg-danger ms-1">{{ _("Bloqué") }}</span>{% endif %}
             {% if user.has_subscription %}<span class="badge text-bg-success ms-1" title="{{ _("Abonné jusqu'au %(date)s", date=user.premium_until|day) }}"><i class="fa-solid fa-gem me-1" aria-hidden="true"></i>{{ _("Premium") }}</span>
@@ -64,7 +65,7 @@
           </td>
           <td class="text-nowrap">{{ user.created_at|day }}</td>
           <td>{{ user.locale }}</td>
-          <td class="text-end">{{ trip_count }}</td>
+          <td class="text-end"><a href="{{ url_for('admin.user_trips', user_id=user.id) }}" aria-label="{{ ngettext('%(num)s trajet de %(email)s', '%(num)s trajets de %(email)s', trip_count, email=user.email) }}">{{ trip_count }}</a></td>
           <td class="text-end">
             <form method="post" action="{{ url_for('admin.toggle_premium', user_id=user.id) }}" class="d-inline">
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

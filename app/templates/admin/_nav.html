@@ -1,6 +1,6 @@
 <h1 class="h3 fw-bold mb-3">{{ _("Administration") }}</h1>
 <ul class="nav nav-pills mb-4">
-  {% for endpoint, active, icon, label in [('admin.users', ['admin.users'], 'fa-users', _("Utilisateurs")),
+  {% for endpoint, active, icon, label in [('admin.users', ['admin.users', 'admin.user_trips'], 'fa-users', _("Utilisateurs")),
                                           ('admin.tickets', ['admin.tickets', 'admin.ticket'], 'fa-life-ring', _("Tickets")),
                                           ('admin.subscriptions', ['admin.subscriptions'], 'fa-gem', _("Abonnements")),
                                           ('admin.jobs', ['admin.jobs'], 'fa-clock-rotate-left', _("Tâches")),
