@@ -7,7 +7,7 @@ from flask_babel import lazy_gettext as _l
 
 from config import INSECURE_SECRET_KEYS, config_by_name
 
-from . import assets, i18n, pwa, security, seo
+from . import assets, i18n, pwa, security, sentry, seo
 from .extensions import babel, csrf, db, limiter, login_manager, migrate
 from .mail import mail_enabled
 
@@ -31,6 +31,7 @@ def create_app(config_name=None):
         app.config["NOMINATIM_LOCK_FILE"] = os.path.join(app.instance_path, "nominatim.lock")
 
     _configure_logging(app)
+    sentry.init_app(app)
     if app.config["PROXY_FIX_COUNT"]:
         from werkzeug.middleware.proxy_fix import ProxyFix
 
@@ -142,21 +143,8 @@ def _register_error_handlers(app):
 
 
 def _configure_logging(app):
-    """Format horodaté et niveau LOG_LEVEL ; Sentry si SENTRY_DSN est défini."""
+    """Format horodaté et niveau LOG_LEVEL."""
     from flask.logging import default_handler
 
     default_handler.setFormatter(logging.Formatter("[%(asctime)s] %(levelname)s %(name)s: %(message)s"))
     app.logger.setLevel(app.config["LOG_LEVEL"])
-
-    if app.config["SENTRY_DSN"]:
-        try:
-            import sentry_sdk
-        except ImportError:
-            app.logger.warning("SENTRY_DSN est défini mais sentry-sdk n'est pas installé.")
-            return
-        sentry_sdk.init(
-            dsn=app.config["SENTRY_DSN"],
-            environment=app.config["CONFIG_NAME"],
-            traces_sample_rate=app.config["SENTRY_TRACES_SAMPLE_RATE"],
-            send_default_pii=False,
-        )

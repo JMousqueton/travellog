@@ -16,3 +16,4 @@ dnspython>=2.4,<3
 pytest>=8.0
 stripe>=16,<17
 gunicorn>=22,<24
+sentry-sdk>=2,<3

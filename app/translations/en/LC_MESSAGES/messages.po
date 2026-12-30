@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: travel VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 18:27+0000\n"
+"POT-Creation-Date: 2026-12-30 18:42+0000\n"
 "PO-Revision-Date: 2026-10-24 19:57+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -18,61 +18,61 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app/__init__.py:51 app/__init__.py:58
+#: app/__init__.py:52 app/__init__.py:59
 msgid "Connectez-vous pour accéder à cette page."
 msgstr "Please log in to access this page."
 
-#: app/__init__.py:57
+#: app/__init__.py:58
 msgid "Authentification requise."
 msgstr "Authentication required."
 
-#: app/__init__.py:124
+#: app/__init__.py:125
 msgid "La requête envoyée n'a pas pu être traitée."
 msgstr "The request could not be processed."
 
-#: app/__init__.py:124 app/admin/routes.py:132
+#: app/__init__.py:125 app/admin/routes.py:132
 msgid "Requête invalide"
 msgstr "Bad request"
 
-#: app/__init__.py:125
+#: app/__init__.py:126
 msgid "Accès refusé"
 msgstr "Access denied"
 
-#: app/__init__.py:125
+#: app/__init__.py:126
 msgid "Vous n'avez pas l'autorisation d'accéder à cette page."
 msgstr "You are not allowed to access this page."
 
-#: app/__init__.py:126
+#: app/__init__.py:127
 msgid "Page introuvable"
 msgstr "Page not found"
 
-#: app/__init__.py:126
+#: app/__init__.py:127
 msgid "La page demandée n'existe pas ou a été déplacée."
 msgstr "The page you requested does not exist or has been moved."
 
-#: app/__init__.py:127
+#: app/__init__.py:128
 msgid "Fichier trop volumineux"
 msgstr "File too large"
 
-#: app/__init__.py:127
+#: app/__init__.py:128
 msgid "Le fichier envoyé dépasse la taille autorisée."
 msgstr "The uploaded file exceeds the allowed size."
 
-#: app/__init__.py:128
+#: app/__init__.py:129
 msgid "Trop de tentatives"
 msgstr "Too many attempts"
 
-#: app/__init__.py:128
+#: app/__init__.py:129
 msgid ""
 "Vous avez effectué trop de demandes. Patientez quelques minutes puis "
 "réessayez."
 msgstr "You have made too many requests. Please wait a few minutes and try again."
 
-#: app/__init__.py:129
+#: app/__init__.py:130
 msgid "Erreur interne"
 msgstr "Internal error"
 
-#: app/__init__.py:129
+#: app/__init__.py:130
 msgid "Une erreur inattendue s'est produite. Réessayez plus tard."
 msgstr "An unexpected error occurred. Please try again later."
 
@@ -1028,15 +1028,15 @@ msgstr "Airline completed; departure and arrival already entered, kept."
 msgid "Compagnie trouvée ; itinéraire inconnu pour ce numéro."
 msgstr "Airline found; route unknown for this number."
 
-#: app/jobs.py:98
+#: app/jobs.py:101
 msgid "Import par e-mail (boîte IMAP)"
 msgstr "Import by email (IMAP mailbox)"
 
-#: app/jobs.py:100
+#: app/jobs.py:103
 msgid "Sauvegarde complète (base + photos)"
 msgstr "Full backup (database + photos)"
 
-#: app/jobs.py:102
+#: app/jobs.py:105
 msgid ""
 "Purge du cache de géocodage, des liens de partage expirés, du journal des"
 " imports par e-mail et de l'historique des tâches ; bilans de l'année par"
@@ -3775,7 +3775,7 @@ msgstr "Hosting"
 msgid "Téléphone : %(phone)s"
 msgstr "Phone: %(phone)s"
 
-#: app/templates/legal/notice.html:21 app/templates/legal/privacy.html:78
+#: app/templates/legal/notice.html:21 app/templates/legal/privacy.html:79
 #, python-format
 msgid "Le site et ses données sont hébergés à %(location)s."
 msgstr "The site and its data are hosted in %(location)s."
@@ -3845,7 +3845,7 @@ msgstr ""
 "The publisher does their best to keep the service available but cannot "
 "guarantee it; remember to download your backup regularly."
 
-#: app/templates/legal/notice.html:48 app/templates/legal/privacy.html:131
+#: app/templates/legal/notice.html:48 app/templates/legal/privacy.html:132
 #, python-format
 msgid "Dernière mise à jour : %(date)s"
 msgstr "Last updated: %(date)s"
@@ -4169,6 +4169,19 @@ msgstr ""
 
 #: app/templates/legal/privacy.html:73
 msgid ""
+"Suivi des erreurs : quand une page plante, notre serveur envoie un "
+"rapport technique à Sentry (Functional Software, Inc.), qui le conserve "
+"en Allemagne : type d'erreur, endroit du code et page concernée. Votre "
+"adresse IP, votre adresse e-mail, votre compte et ce que vous avez saisi "
+"en sont exclus."
+msgstr ""
+"Error tracking: when a page crashes, our server sends a technical report "
+"to Sentry (Functional Software, Inc.), which stores it in Germany: type "
+"of error, place in the code and page concerned. Your IP address, email "
+"address, account and anything you entered are left out."
+
+#: app/templates/legal/privacy.html:74
+msgid ""
 "Agenda : si vous activez l'abonnement, votre service d'agenda récupère "
 "vos dates et lieux de voyage (sans les notes) à l'adresse secrète que "
 "vous lui donnez."
@@ -4177,7 +4190,7 @@ msgstr ""
 "your travel dates and places (without notes) from the secret address you "
 "give it."
 
-#: app/templates/legal/privacy.html:74
+#: app/templates/legal/privacy.html:75
 msgid ""
 "Liens de partage : toute personne qui possède un de vos liens voit les "
 "voyages qu'il montre. Vous pouvez révoquer un lien à tout moment."
@@ -4185,7 +4198,7 @@ msgstr ""
 "Share links: anyone who has one of your links sees the trips it shows. "
 "You can revoke a link at any time."
 
-#: app/templates/legal/privacy.html:75
+#: app/templates/legal/privacy.html:76
 msgid ""
 "Profil public : si vous choisissez un nom de profil, toute personne qui "
 "connaît son adresse voit le résumé de vos voyages passés. Il n'est pas "
@@ -4196,7 +4209,7 @@ msgstr ""
 "address sees the summary of your past travels. It is not indexed by "
 "search engines, and clearing the name turns it off immediately."
 
-#: app/templates/legal/privacy.html:77
+#: app/templates/legal/privacy.html:78
 msgid ""
 "Les bibliothèques et polices de caractères du site sont servies par notre"
 " serveur : aucun CDN ni Google Fonts ne reçoit votre adresse IP."
@@ -4204,15 +4217,15 @@ msgstr ""
 "The site's libraries and fonts are served by our server: no CDN or Google"
 " Fonts receives your IP address."
 
-#: app/templates/legal/privacy.html:78
+#: app/templates/legal/privacy.html:79
 msgid "Les e-mails sont envoyés directement par notre serveur."
 msgstr "Emails are sent directly by our server."
 
-#: app/templates/legal/privacy.html:82
+#: app/templates/legal/privacy.html:83
 msgid "Durées de conservation"
 msgstr "Retention periods"
 
-#: app/templates/legal/privacy.html:84
+#: app/templates/legal/privacy.html:85
 msgid ""
 "Compte et contenus : tant que votre compte existe. Supprimer votre compte"
 " efface immédiatement vos données et vos photos du site."
@@ -4220,7 +4233,7 @@ msgstr ""
 "Account and content: for as long as your account exists. Deleting your "
 "account immediately erases your data and photos from the site."
 
-#: app/templates/legal/privacy.html:85
+#: app/templates/legal/privacy.html:86
 #, python-format
 msgid ""
 "Sauvegardes : des copies de sécurité sont faites chaque nuit et "
@@ -4231,7 +4244,7 @@ msgstr ""
 "so your data disappears from them at the latest %(days)s days after it is"
 " deleted."
 
-#: app/templates/legal/privacy.html:86
+#: app/templates/legal/privacy.html:87
 #, python-format
 msgid ""
 "Import par e-mail : un e-mail importé est supprimé de la boîte aussitôt ;"
@@ -4246,7 +4259,7 @@ msgstr ""
 " ticket, until it is handled. Deleting your account also erases these "
 "logs and tickets."
 
-#: app/templates/legal/privacy.html:87
+#: app/templates/legal/privacy.html:88
 msgid ""
 "Abonnement : tant que votre compte existe. Supprimer votre compte "
 "supprime aussi votre client Stripe ; les factures sont toutefois "
@@ -4256,7 +4269,7 @@ msgstr ""
 "deletes your Stripe customer; invoices are nevertheless kept for 10 "
 "years, as required by law."
 
-#: app/templates/legal/privacy.html:88
+#: app/templates/legal/privacy.html:89
 msgid ""
 "La trace d'une rétractation ou d'un remboursement (date, montant, "
 "identifiant Stripe) est gardée sans lien avec votre compte après sa "
@@ -4265,23 +4278,23 @@ msgstr ""
 "The record of a withdrawal or refund (date, amount, Stripe identifier) is"
 " kept, with no link to your account once it is deleted."
 
-#: app/templates/legal/privacy.html:89
+#: app/templates/legal/privacy.html:90
 #, python-format
 msgid "Journaux du serveur web : %(days)s jours."
 msgstr "Web server logs: %(days)s days."
 
-#: app/templates/legal/privacy.html:90
+#: app/templates/legal/privacy.html:91
 msgid "Mesure d'audience : 25 mois au plus."
 msgstr "Audience measurement: 25 months at most."
 
-#: app/templates/legal/privacy.html:91
+#: app/templates/legal/privacy.html:92
 #, python-format
 msgid ""
 "Cache des recherches de lieux (sans lien avec votre compte) : %(days)s "
 "jours."
 msgstr "Place search cache (not linked to your account): %(days)s days."
 
-#: app/templates/legal/privacy.html:92
+#: app/templates/legal/privacy.html:93
 #, python-format
 msgid ""
 "Liens envoyés par e-mail : %(signup)s minutes pour l'inscription, "
@@ -4290,11 +4303,11 @@ msgstr ""
 "Links sent by email: %(signup)s minutes for sign-up, %(reset)s minutes "
 "for password reset."
 
-#: app/templates/legal/privacy.html:97
+#: app/templates/legal/privacy.html:98
 msgid "Cookies et stockage local"
 msgstr "Cookies and local storage"
 
-#: app/templates/legal/privacy.html:98
+#: app/templates/legal/privacy.html:99
 msgid ""
 "Le site n'utilise aucun cookie publicitaire. Les éléments déposés sont "
 "nécessaires à son fonctionnement, mémorisent vos choix ou servent à une "
@@ -4306,11 +4319,11 @@ msgstr ""
 "measurement limited to this site, meeting the CNIL's exemption "
 "conditions; they therefore do not require consent:"
 
-#: app/templates/legal/privacy.html:100
+#: app/templates/legal/privacy.html:101
 msgid "maintient votre connexion et protège les formulaires (cookie de session)."
 msgstr "keeps you signed in and protects forms (session cookie)."
 
-#: app/templates/legal/privacy.html:101
+#: app/templates/legal/privacy.html:102
 msgid ""
 "uniquement si vous cochez « Rester connecté » : vous reconnecte "
 "automatiquement (365 jours)."
@@ -4318,11 +4331,11 @@ msgstr ""
 "only if you tick “Keep me signed in”: signs you back in automatically "
 "(365 days)."
 
-#: app/templates/legal/privacy.html:102
+#: app/templates/legal/privacy.html:103
 msgid "mémorise la langue choisie (1 an)."
 msgstr "remembers your chosen language (1 year)."
 
-#: app/templates/legal/privacy.html:103
+#: app/templates/legal/privacy.html:104
 msgid ""
 "mesure d'audience Matomo : distinguent les visites sans vous identifier "
 "(13 mois et 30 minutes)."
@@ -4330,7 +4343,7 @@ msgstr ""
 "Matomo audience measurement: tells visits apart without identifying you "
 "(13 months and 30 minutes)."
 
-#: app/templates/legal/privacy.html:104
+#: app/templates/legal/privacy.html:105
 msgid ""
 "Stockage local du navigateur : thème clair ou sombre, couches de carte "
 "affichées, brouillon d'un trajet en cours de saisie. Ces données ne "
@@ -4339,7 +4352,7 @@ msgstr ""
 "Browser local storage: light or dark theme, map layers shown, draft of a "
 "trip being entered. This data never leaves your device."
 
-#: app/templates/legal/privacy.html:106
+#: app/templates/legal/privacy.html:107
 msgid ""
 "Vous pouvez refuser la mesure d'audience : le site cessera alors de vous "
 "compter sur ce navigateur (un cookie mémorise ce choix)."
@@ -4347,27 +4360,27 @@ msgstr ""
 "You can opt out of audience measurement: the site will then stop counting"
 " you in this browser (a cookie remembers this choice)."
 
-#: app/templates/legal/privacy.html:108
+#: app/templates/legal/privacy.html:109
 msgid "Accepter à nouveau d'être compté"
 msgstr "Count me again"
 
-#: app/templates/legal/privacy.html:108 app/templates/legal/privacy.html:110
+#: app/templates/legal/privacy.html:109 app/templates/legal/privacy.html:111
 msgid "Ne plus être compté"
 msgstr "Stop counting me"
 
-#: app/templates/legal/privacy.html:109
+#: app/templates/legal/privacy.html:110
 msgid "Vous n'êtes plus compté dans les statistiques."
 msgstr "You are no longer counted in the statistics."
 
-#: app/templates/legal/privacy.html:109
+#: app/templates/legal/privacy.html:110
 msgid "Vous êtes compté dans les statistiques anonymes."
 msgstr "You are counted in the anonymous statistics."
 
-#: app/templates/legal/privacy.html:115
+#: app/templates/legal/privacy.html:116
 msgid "Sécurité"
 msgstr "Security"
 
-#: app/templates/legal/privacy.html:116
+#: app/templates/legal/privacy.html:117
 msgid ""
 "Connexion chiffrée (HTTPS), mots de passe hachés, limitation des "
 "tentatives de connexion, déconnexion des autres sessions au changement de"
@@ -4377,11 +4390,11 @@ msgstr ""
 "attempts, other sessions signed out when the password changes, daily "
 "backups."
 
-#: app/templates/legal/privacy.html:120
+#: app/templates/legal/privacy.html:121
 msgid "Vos droits"
 msgstr "Your rights"
 
-#: app/templates/legal/privacy.html:121
+#: app/templates/legal/privacy.html:122
 msgid ""
 "Vous disposez des droits d'accès, de rectification, d'effacement, de "
 "limitation, d'opposition et de portabilité de vos données. La plupart "
@@ -4391,7 +4404,7 @@ msgstr ""
 "objection and portability over your data. Most can be exercised directly "
 "in the application:"
 
-#: app/templates/legal/privacy.html:123
+#: app/templates/legal/privacy.html:124
 msgid ""
 "Accès et portabilité : page Importer / exporter (CSV, GeoJSON, GPX) ou "
 "sauvegarde complète avec vos photos (.zip)."
@@ -4399,17 +4412,17 @@ msgstr ""
 "Access and portability: the Import / export page (CSV, GeoJSON, GPX) or a"
 " full backup with your photos (.zip)."
 
-#: app/templates/legal/privacy.html:124
+#: app/templates/legal/privacy.html:125
 msgid ""
 "Rectification : modifiez vos trajets, voyages et préférences à tout "
 "moment."
 msgstr "Rectification: edit your trips, journeys and preferences at any time."
 
-#: app/templates/legal/privacy.html:125
+#: app/templates/legal/privacy.html:126
 msgid "Effacement : Préférences, puis « Supprimer mon compte »."
 msgstr "Erasure: Preferences, then “Delete my account”."
 
-#: app/templates/legal/privacy.html:127
+#: app/templates/legal/privacy.html:128
 msgid ""
 "Pour toute autre demande, écrivez à l'adresse de contact ci-dessus. Vous "
 "pouvez aussi adresser une réclamation à la CNIL :"

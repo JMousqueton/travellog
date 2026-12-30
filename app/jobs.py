@@ -15,6 +15,9 @@ from .extensions import db
 from .models import JobRun, as_utc, utcnow
 
 JOB_HISTORY_DAYS = 14
+# Tâche lancée toutes les quelques minutes : les coupures passagères se règlent seules, l'erreur n'est signalée
+# à Sentry qu'au bout de ce nombre d'échecs de suite (30 minutes pour l'import par e-mail), une seule fois.
+ALERT_AFTER_FAILURES = 6
 
 
 class Skipped(Exception):
@@ -104,6 +107,16 @@ JOBS = {job.name: job for job in (
 )}
 
 
+def _worth_alert(job, run_id):
+    if job.every >= timedelta(hours=1):
+        return True
+    previous = db.session.execute(
+        db.select(JobRun.status).filter(JobRun.name == job.name, JobRun.id < run_id)
+        .order_by(JobRun.id.desc()).limit(ALERT_AFTER_FAILURES)).scalars().all()
+    streak = next((i for i, status in enumerate(previous) if status != "failed"), len(previous)) + 1
+    return streak == ALERT_AFTER_FAILURES
+
+
 def run_job(name):
     """Exécute la tâche et note son résultat ; renvoie l'exécution (JobRun)."""
     job = JOBS[name]
@@ -119,7 +132,7 @@ def run_job(name):
         status, summary, error = "skipped", str(exc), None
     except Exception as exc:
         db.session.rollback()
-        current_app.logger.exception("Tâche %s en échec", name)
+        current_app.logger.exception("Tâche %s en échec", name, extra={"no_alert": not _worth_alert(job, record.id)})
         status, summary, error = "failed", f"{type(exc).__name__} : {exc}", traceback.format_exc()
     record = db.session.get(JobRun, record.id)
     record.status, record.summary, record.error = status, (summary or "")[:255] or None, error

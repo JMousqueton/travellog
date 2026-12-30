@@ -267,6 +267,17 @@ def register_cli(app):
             raise click.ClickException("Échec de l'envoi (voir le journal ci-dessus).")
         click.echo(f"E-mail de test remis au serveur {app.config['MAIL_SERVER']}:{app.config['MAIL_PORT']} pour {to}.")
 
+    @app.cli.command("sentry-test")
+    def sentry_test():
+        """Envoie une erreur d'essai à Sentry (SENTRY_DSN)."""
+        import sentry_sdk
+
+        if not app.config["SENTRY_DSN"]:
+            raise click.ClickException("SENTRY_DSN n'est pas configuré.")
+        event_id = sentry_sdk.capture_message("Voyage Voyage : erreur d'essai", level="error")
+        sentry_sdk.flush(timeout=10)
+        click.echo(f"Erreur d'essai transmise à Sentry : {event_id}")
+
     @app.cli.command("mail-import")
     @click.option("--dry-run", is_flag=True, help="Affiche ce qui serait importé, sans rien écrire ni supprimer.")
     def mail_import(dry_run):

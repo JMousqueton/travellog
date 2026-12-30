@@ -189,7 +189,7 @@ sauvegardes, avec la base de données.
 | `SIGNUP_LINK_MAX_AGE` | Validité du lien magique d'inscription, en secondes (900 = 15 min) |
 | `PASSWORD_RESET_MAX_AGE` | Validité du lien de réinitialisation, en secondes (3600) |
 | `LOG_LEVEL` | Niveau de journalisation (`INFO` par défaut) |
-| `SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE` | Suivi des erreurs Sentry (nécessite `sentry-sdk[flask]`) |
+| `SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE` | Suivi des erreurs Sentry : pages en erreur et tâches en échec (l'import par e-mail seulement après 6 échecs de suite), sans donnée personnelle (voir `app/sentry.py`). Essai : `flask sentry-test` |
 | `UPLOAD_FOLDER` | Dossier des photos (par défaut `instance/uploads`) |
 | `IMPORT_FOLDER` | Aperçus d'import en attente de confirmation (par défaut `instance/imports`, une heure) |
 | `BACKUP_DIR`, `BACKUP_KEEP` | Dossier des sauvegardes (par défaut `instance/backups`) et nombre d'archives conservées (14) |

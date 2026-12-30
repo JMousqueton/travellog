@@ -101,7 +101,7 @@ class Config:
     # par défaut « logiciel en ligne (SaaS), usage personnel ».
     STRIPE_TAX_CODE = os.environ.get("STRIPE_TAX_CODE", "txcd_10103000")
 
-    # Journalisation et suivi des erreurs (Sentry, facultatif : pip install "sentry-sdk[flask]").
+    # Journalisation et suivi des erreurs (Sentry, facultatif).
     LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO").upper()
     SENTRY_DSN = os.environ.get("SENTRY_DSN", "")
     SENTRY_TRACES_SAMPLE_RATE = float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0"))

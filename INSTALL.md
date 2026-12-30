@@ -188,7 +188,7 @@ the database.
 | `SIGNUP_LINK_MAX_AGE` | Validity of the sign-up magic link, in seconds (900 = 15 min) |
 | `PASSWORD_RESET_MAX_AGE` | Validity of the reset link, in seconds (3600) |
 | `LOG_LEVEL` | Logging level (`INFO` by default) |
-| `SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE` | Sentry error tracking (requires `sentry-sdk[flask]`) |
+| `SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE` | Sentry error tracking: error pages and failed tasks (the email import only after 6 failures in a row), with no personal data (see `app/sentry.py`). Test with `flask sentry-test` |
 | `UPLOAD_FOLDER` | Photo folder (default `instance/uploads`) |
 | `IMPORT_FOLDER` | Import previews awaiting confirmation (default `instance/imports`, one hour) |
 | `BACKUP_DIR`, `BACKUP_KEEP` | Backup folder (default `instance/backups`) and number of archives kept (14) |
