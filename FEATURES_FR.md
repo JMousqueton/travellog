@@ -3,11 +3,13 @@
 *English version: [FEATURES.md](FEATURES.md) · Retour au [README](README_FR.md)*
 
 - Abonnement Premium (`/billing`, « Premium » dans le menu du compte), payé avec Stripe : 2 € par mois ou 12 €
-  par an par défaut (prix dans `.env`). L'ajout de photos, la vue calendrier des voyages, l'import par e-mail, les liens de partage (y compris vers un seul voyage), le profil
+  par an par défaut (prix dans `.env`). L'ajout de photos, la vue calendrier des voyages, l'import par e-mail, les liens de partage illimités, le profil
   public et le support sont des fonctions Premium, signalées partout par un diamant (menu, pages, pages
   À propos et d'accueil). Un e-mail envoyé par un compte sans Premium n'est pas importé : l'expéditeur
   reçoit une réponse qui l'explique, avec un lien pour s'abonner.
-  À la fin du Premium, liens de partage et profil public ne sont plus servis (les visiteurs obtiennent une
+  Un compte gratuit a un lien de partage actif, vers tous ses voyages ou vers un seul (un lien expiré ne
+  compte pas ; le révoquer libère la place). À la fin du Premium, le lien le plus ancien reste actif ; les
+  autres et le profil public ne sont plus servis (les visiteurs obtiennent une
   404) mais sont conservés, et fonctionnent de nouveau avec un nouvel abonnement ; on peut toujours les
   révoquer ou les retirer. Le
   paiement se fait sur la page hébergée de Stripe (Checkout) ; l'abonné voit ensuite ses factures
@@ -42,7 +44,7 @@
   l'inscription reste directe avec mot de passe.
   Depuis ses préférences, chacun peut changer son mot de passe (ce qui déconnecte ses autres sessions)
   ou supprimer son compte. Mot de passe oublié : lien de réinitialisation par e-mail, à usage unique.
-- Liens de partage en lecture seule (Premium), avec expiration facultative et date de dernière consultation. Le
+- Liens de partage en lecture seule (un gratuit, illimités avec Premium), avec expiration facultative et date de dernière consultation. Le
   visiteur a son propre menu : Carte, Statistiques (depuis le début, une carte par année, badges), Voyages
   (liste regroupée par voyage, si le lien le prévoit) et Bilan. Les voyages à venir sont masqués par défaut
   (ils révèlent quand vous êtes absent) ; une option par lien les montre, estompés et signalés. Ni notes, ni

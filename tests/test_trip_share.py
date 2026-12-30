@@ -132,18 +132,17 @@ def test_trip_share_revoke_expiry_and_deletion(auth_client, user, db, app):
     assert db.session.execute(db.select(TripShare).filter_by(id=second_id)).first() is None
 
 
-def test_trip_share_is_premium(auth_client, user, db, app, billing):
-    trip = make_trip(user)
-    response = auth_client.post(f"/share/trips/{trip.id}")
-    assert response.status_code == 302 and response.location.endswith("/billing/")
-    assert db.session.execute(db.select(TripShare)).first() is None
+def test_one_free_trip_share(auth_client, user, db, app, billing):
+    trip, other = make_trip(user), make_trip(user)
+    assert "un lien de partage gratuit" in auth_client.get(f"/trips/{trip.id}").text
+    share = _share(auth_client, db, f"/share/trips/{trip.id}")
+    assert app.test_client().get(f"/v/{share.token}").status_code == 200
     html = auth_client.get(f"/trips/{trip.id}").text
-    assert "Le partage d'un voyage est réservé aux abonnés Premium." in html
-    # Un lien créé pendant l'abonnement n'est plus servi sans Premium.
-    db.session.add(TripShare(user_id=user.id, trip_id=trip.id))
-    db.session.commit()
-    share = db.session.execute(db.select(TripShare)).scalar_one()
-    assert app.test_client().get(f"/v/{share.token}").status_code == 404
+    assert share.token in html and "gratuit est déjà utilisé" in html and 'action="/share/trips/' not in html
+    # Le lien gratuit compte pour les deux types de liens.
+    for url in (f"/share/trips/{other.id}", "/share"):
+        assert auth_client.post(url, data={"label": "x"}).location.endswith("/billing/")
+    assert db.session.execute(db.select(TripShare)).scalar_one().id == share.id
 
 
 def test_cannot_share_or_manage_someone_elses_trip(auth_client, user, db):

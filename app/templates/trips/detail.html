@@ -142,11 +142,8 @@
       </div>
     </div>
     {% endif %}
-    <h2 class="h5 fw-semibold mt-5 mb-3" id="share">{{ _("Partager ce voyage") }}{{ diamond() }}</h2>
+    <h2 class="h5 fw-semibold mt-5 mb-3" id="share">{{ _("Partager ce voyage") }}</h2>
     <p class="text-body-secondary small">{{ _("Un lien secret vers cette seule fiche, en lecture seule et sans connexion : dates, lieux, modes, distance et photos avec leur légende. Ni vos notes, ni vos autres voyages.") }}</p>
-    {% if not premium_access() %}
-    {{ locked(_("Le partage d'un voyage est réservé aux abonnés Premium.")) }}
-    {% else %}
     {% if item.shares %}
     <ul class="list-unstyled d-grid gap-2 mb-3">
       {% for share in item.shares %}
@@ -155,6 +152,7 @@
         <div class="card-body p-3">
           <div class="small text-body-secondary mb-2">
             {{ _("Créé le %(date)s", date=share.created_at|day) }} ·
+            {% if share.is_paused %}<span class="badge text-bg-warning">{{ _("En pause") }}</span> ·{% endif %}
             {% if share.expires_at and share.is_expired %}<span class="badge text-bg-secondary">{{ _("Expiré") }}</span>
             {% elif share.expires_at %}{{ _("expire le %(date)s", date=share.expires_at|day) }}
             {% else %}{{ _("sans expiration") }}{% endif %} ·
@@ -186,6 +184,12 @@
       </li>
       {% endfor %}
     </ul>
+    {% endif %}
+    {% if not current_user.can_add_share %}
+    {{ locked(_("Votre lien de partage gratuit est déjà utilisé : révoquez-le, ou passez à Premium pour en créer d'autres.")) }}
+    {% else %}
+    {% if not premium_access() %}
+    <p class="text-body-secondary small">{{ _("Vous avez droit à un lien de partage gratuit, pour ce voyage ou pour tous vos voyages (page « Partager »).") }}</p>
     {% endif %}
     <div class="card shadow-soft">
       <div class="card-body p-4">

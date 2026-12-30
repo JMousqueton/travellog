@@ -5,7 +5,6 @@ from flask_babel import gettext as _
 from flask_login import current_user, login_required
 
 from .. import utils
-from ..billing import premium_access, premium_required
 from ..extensions import db
 from ..i18n import current_locale
 from ..models import Journey, Photo, ShareLink, Trip, TripShare, utcnow
@@ -14,13 +13,18 @@ from . import bp
 from .forms import ShareLinkForm, TripShareForm
 
 
+def _free_share_used():
+    flash(_("Votre lien de partage gratuit est déjà utilisé : révoquez-le, ou passez à Premium pour en créer d'autres."),
+          "info")
+    return redirect(url_for("billing.index"))
+
+
 @bp.route("/share", methods=["GET", "POST"])
 @login_required
 def links():
     form = ShareLinkForm()
-    if form.is_submitted() and not premium_access():
-        flash(_("Les liens de partage sont réservés aux abonnés Premium."), "info")
-        return redirect(url_for("billing.index"))
+    if form.is_submitted() and not current_user.can_add_share:
+        return _free_share_used()
     if form.validate_on_submit():
         days = int(form.expires_in.data) if form.expires_in.data else None
         db.session.add(ShareLink(
@@ -263,6 +267,8 @@ def _create_trip_share(trip=None, journey=None):
     target = trip or journey
     if target is None or target.user_id != current_user.id:
         abort(404)
+    if not current_user.can_add_share:
+        return _free_share_used()
     form = TripShareForm()
     if form.validate_on_submit():
         days = int(form.expires_in.data) if form.expires_in.data else None
@@ -276,13 +282,13 @@ def _create_trip_share(trip=None, journey=None):
 
 
 @bp.route("/share/trips/<int:trip_id>", methods=["POST"])
-@premium_required
+@login_required
 def create_trip_share(trip_id):
     return _create_trip_share(trip=db.session.get(Trip, trip_id))
 
 
 @bp.route("/share/journeys/<int:journey_id>", methods=["POST"])
-@premium_required
+@login_required
 def create_journey_share(journey_id):
     return _create_trip_share(journey=db.session.get(Journey, journey_id))
 

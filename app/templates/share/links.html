@@ -1,19 +1,22 @@
 {% extends "base.html" %}
-{% from "partials/premium.html" import diamond, locked %}
+{% from "partials/premium.html" import locked %}
 {% block title %}{{ _("Partager mes voyages") }}{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-9">
-    <h1 class="h3 fw-bold mb-2">{{ _("Partager mes voyages") }}{{ diamond("ms-2 fs-5") }}</h1>
+    <h1 class="h3 fw-bold mb-2">{{ _("Partager mes voyages") }}</h1>
     <p class="text-body-secondary mb-4">
       {{ _("Un lien de partage affiche votre carte, vos statistiques et la liste de vos voyages en lecture seule, sans connexion. Votre adresse e-mail n'est jamais affichée. Révoquez un lien pour couper l'accès.") }}
     </p>
-    {% if not premium_access() %}
-    <div class="mb-4">{{ locked(_("Les liens de partage sont réservés aux abonnés Premium.")) }}</div>
-    {% if links %}
-    <p class="text-body-secondary small">{{ _("Vos liens ne sont plus accessibles tant que vous n'êtes pas abonné ; ils fonctionnent de nouveau dès votre abonnement. Vous pouvez les révoquer à tout moment.") }}</p>
+    {% if not current_user.can_add_share %}
+    <div class="mb-4">{{ locked(_("Votre lien de partage gratuit est déjà utilisé : révoquez-le, ou passez à Premium pour en créer d'autres.")) }}</div>
+    {% if links|selectattr("is_paused")|list or trip_shares|selectattr("is_paused")|list %}
+    <p class="text-body-secondary small">{{ _("Les liens en pause ne sont plus accessibles ; ils fonctionnent de nouveau avec Premium. Vous pouvez les révoquer à tout moment.") }}</p>
     {% endif %}
     {% else %}
+    {% if not premium_access() %}
+    <p class="text-body-secondary small">{{ _("Vous avez droit à un lien de partage gratuit : vers tous vos voyages (ci-dessous), ou vers un seul (depuis sa fiche).") }}</p>
+    {% endif %}
     <div class="card shadow-soft mb-4">
       <div class="card-body p-4">
         <form method="post" class="row g-2 align-items-end" novalidate>
@@ -59,7 +62,8 @@
           <div class="flex-grow-1" style="min-width: 0">
             <div class="fw-semibold">
               {{ link.label or _("Lien sans libellé") }}
-              {% if link.is_expired %}<span class="badge text-bg-secondary ms-1">{{ _("Expiré") }}</span>{% endif %}
+              {% if link.is_expired %}<span class="badge text-bg-secondary ms-1">{{ _("Expiré") }}</span>
+              {% elif link.is_paused %}<span class="badge text-bg-warning ms-1">{{ _("En pause") }}</span>{% endif %}
             </div>
             <div class="small text-body-secondary">
               {{ _("Créé le %(date)s", date=link.created_at|day) }}
@@ -110,7 +114,7 @@
     {% else %}
     <p class="text-body-secondary">{{ _("Aucun lien de partage pour l'instant.") }}</p>
     {% endif %}
-    <h2 class="h5 fw-semibold mt-5 mb-2">{{ _("Liens vers un voyage") }}{{ diamond() }}</h2>
+    <h2 class="h5 fw-semibold mt-5 mb-2">{{ _("Liens vers un voyage") }}</h2>
     <p class="text-body-secondary small">{{ _("Créez-les depuis la fiche d'un trajet ou d'un voyage : ils ne montrent que ce voyage, avec ses photos.") }}</p>
     {% if trip_shares %}
     <ul class="list-unstyled d-grid gap-2 mb-0">
@@ -122,7 +126,8 @@
         <div class="card-body p-3 d-flex flex-wrap align-items-center gap-2">
           <div class="flex-grow-1" style="min-width: 0">
             <a class="fw-semibold text-decoration-none" href="{{ url_for('trips.detail', trip_id=share.trip_id) if share.trip else url_for('trips.journey_detail', journey_id=share.journey_id) }}#share">{{ title }}</a>
-            {% if share.is_expired %}<span class="badge text-bg-secondary ms-1">{{ _("Expiré") }}</span>{% endif %}
+            {% if share.is_expired %}<span class="badge text-bg-secondary ms-1">{{ _("Expiré") }}</span>
+            {% elif share.is_paused %}<span class="badge text-bg-warning ms-1">{{ _("En pause") }}</span>{% endif %}
             <div class="small text-body-secondary">
               {{ _("Créé le %(date)s", date=share.created_at|day) }} ·
               {% if share.last_used_at %}{{ _("dernière consultation le %(date)s", date=share.last_used_at|day) }}{% else %}{{ _("jamais consulté") }}{% endif %} ·

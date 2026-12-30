@@ -39,7 +39,7 @@ des statistiques, des badges et un bilan de l'année. En français, anglais, esp
 - **Respect de la vie privée** : sans publicité, toutes les bibliothèques servies par le site (aucun CDN),
   mesure d'audience auto-hébergée et refusable, export et suppression du compte à tout moment.
 - **Premium** (Stripe, 2 € par mois ou 12 € par an par défaut) : photos, calendrier des voyages, import par
-  e-mail, liens de partage (y compris vers un seul voyage), profil public et support. Sans clé Stripe, tout est gratuit.
+  e-mail, liens de partage illimités (un est gratuit), profil public et support. Sans clé Stripe, tout est gratuit.
 
 Toutes les fonctionnalités en détail : [FEATURES_FR.md](FEATURES_FR.md).
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: travel VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 18:42+0000\n"
+"POT-Creation-Date: 2026-12-30 18:55+0000\n"
 "PO-Revision-Date: 2026-10-24 19:57+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -1257,19 +1257,19 @@ msgstr "Your %(year)s in travel"
 msgid "Mon année en voyages"
 msgstr "My year of travel"
 
-#: app/review_image.py:61 app/share/routes.py:164
+#: app/review_image.py:61 app/share/routes.py:168
 #: app/templates/trips/review.html:35
 msgid "voyage"
 msgid_plural "voyages"
 msgstr[0] "trip"
 msgstr[1] "trips"
 
-#: app/review_image.py:62 app/share/routes.py:163
+#: app/review_image.py:62 app/share/routes.py:167
 #: app/templates/trips/review.html:36
 msgid "parcourus"
 msgstr "travelled"
 
-#: app/review_image.py:63 app/share/routes.py:162
+#: app/review_image.py:63 app/share/routes.py:166
 #: app/templates/trips/review.html:37
 msgid "pays"
 msgid_plural "pays"
@@ -1357,62 +1357,67 @@ msgstr "Show the photos' EXIF information and GPS position"
 msgid "Créer un lien vers ce voyage"
 msgstr "Create a link to this trip"
 
-#: app/share/routes.py:22 app/templates/share/links.html:12
-msgid "Les liens de partage sont réservés aux abonnés Premium."
-msgstr "Share links are reserved for Premium subscribers."
+#: app/share/routes.py:17 app/templates/share/links.html:12
+#: app/templates/trips/detail.html:189
+msgid ""
+"Votre lien de partage gratuit est déjà utilisé : révoquez-le, ou passez à"
+" Premium pour en créer d'autres."
+msgstr ""
+"Your free share link is already in use: revoke it, or switch to Premium "
+"to create more."
 
-#: app/share/routes.py:34
+#: app/share/routes.py:38
 msgid "Lien de partage créé. Toute personne qui le possède peut voir vos voyages."
 msgstr "Share link created. Anyone who has it can see your trips."
 
-#: app/share/routes.py:49
+#: app/share/routes.py:53
 msgid "Lien révoqué : il ne donne plus accès à vos voyages."
 msgstr "Link revoked: it no longer gives access to your trips."
 
-#: app/share/routes.py:61
+#: app/share/routes.py:65
 msgid "Ce lien montre désormais vos voyages à venir."
 msgstr "This link now shows your upcoming trips."
 
-#: app/share/routes.py:62
+#: app/share/routes.py:66
 msgid "Ce lien ne montre plus vos voyages à venir."
 msgstr "This link no longer shows your upcoming trips."
 
-#: app/share/routes.py:74
+#: app/share/routes.py:78
 msgid "Ce lien montre désormais la liste de vos trajets."
 msgstr "This link now shows the list of your trips."
 
-#: app/share/routes.py:75
+#: app/share/routes.py:79
 msgid "Ce lien ne montre plus la liste de vos trajets."
 msgstr "This link no longer shows the list of your trips."
 
-#: app/share/routes.py:166
+#: app/share/routes.py:170
 #, python-format
 msgid "%(site)s : %(countries)s pays, %(km)s km, %(trips)s voyages"
 msgstr "%(site)s: %(countries)s countries, %(km)s km, %(trips)s trips"
 
-#: app/share/routes.py:273
+#: app/share/routes.py:279
 msgid ""
 "Lien créé : toute personne qui le possède peut voir ce voyage et ses "
 "photos."
 msgstr "Link created: anyone who has it can see this trip and its photos."
 
-#: app/share/routes.py:303
+#: app/share/routes.py:309
 msgid "Ce lien montre désormais les informations EXIF et GPS des photos."
 msgstr "This link now shows the photos' EXIF and GPS information."
 
-#: app/share/routes.py:304
+#: app/share/routes.py:310
 msgid "Ce lien ne montre plus les informations EXIF et GPS des photos."
 msgstr "This link no longer shows the photos' EXIF and GPS information."
 
-#: app/share/routes.py:315
+#: app/share/routes.py:321
 msgid "Lien révoqué : il ne donne plus accès à ce voyage."
 msgstr "Link revoked: it no longer gives access to this trip."
 
-#: app/share/routes.py:373 app/trips/routes.py:455
+#: app/share/routes.py:379 app/trips/routes.py:455
 msgid "Voir la photo"
 msgstr "View photo"
 
-#: app/share/routes.py:373 app/trips/routes.py:455
+#: app/share/routes.py:379 app/trips/routes.py:455
 msgid "photos"
 msgstr "photos"
 
@@ -1528,13 +1533,12 @@ msgstr "Free, with a Premium option"
 msgid ""
 "L'essentiel du site est gratuit. Certaines fonctions, marquées d'un "
 "diamant %(gem)s, sont réservées aux membres Premium : photos, calendrier "
-"des voyages, import par e-mail, liens de partage (y compris vers un seul "
-"voyage), profil public et support."
+"des voyages, import par e-mail, liens de partage illimités, profil public"
+" et support."
 msgstr ""
 "Most of the site is free. Some features, marked with a diamond %(gem)s, "
 "are for Premium members only: photos, the trips calendar, email import, "
-"share links (including links to a single trip), public profile and "
-"support."
+"unlimited share links, public profile and support."
 
 #: app/templates/about.html:20 app/templates/landing.html:45
 msgid "Comparer les offres"
@@ -1930,13 +1934,12 @@ msgid ""
 "Sans publicité, et open source sous licence MIT. L'essentiel est gratuit "
 "; les fonctions marquées d'un diamant font partie de Premium (%(monthly)s"
 " par mois ou %(yearly)s par an) : photos, calendrier des voyages, import "
-"par e-mail, liens de partage (y compris vers un seul voyage), profil "
-"public et support."
+"par e-mail, liens de partage illimités, profil public et support."
 msgstr ""
 "No ads, and open source under the MIT licence. The essentials are free; "
 "features marked with a diamond are part of Premium (%(monthly)s a month "
-"or %(yearly)s a year): photos, the trips calendar, import by email, share"
-" links (including links to a single trip), public profile and support."
+"or %(yearly)s a year): photos, the trips calendar, import by email, "
+"unlimited share links, public profile and support."
 
 #: app/templates/about.html:103
 msgid "Gratuit, sans publicité, et open source sous licence MIT."
@@ -2853,8 +2856,8 @@ msgid "Adresse du profil public"
 msgstr "Public profile address"
 
 #: app/templates/auth/profile.html:93 app/templates/auth/profile.html:108
-#: app/templates/auth/profile.html:173 app/templates/share/links.html:85
-#: app/templates/share/links.html:134 app/templates/trips/detail.html:170
+#: app/templates/auth/profile.html:173 app/templates/share/links.html:89
+#: app/templates/share/links.html:139 app/templates/trips/detail.html:168
 msgid "Copier"
 msgstr "Copy"
 
@@ -4710,11 +4713,11 @@ msgstr "Free or Premium"
 msgid ""
 "Ce que comprend l'offre gratuite de Voyage Voyage, et ce que Premium "
 "ajoute : photos, calendrier des voyages, import par e-mail, liens de "
-"partage (y compris vers un seul voyage), profil public et support."
+"partage illimités, profil public et support."
 msgstr ""
 "What the free plan of Voyage Voyage includes, and what Premium adds: "
-"photos, the trips calendar, email import, share links (including links to"
-" a single trip), public profile and support."
+"photos, the trips calendar, email import, unlimited share links, public "
+"profile and support."
 
 #: app/templates/plans.html:8
 msgid "Inclus"
@@ -4784,36 +4787,38 @@ msgid "Voyages à venir et export vers votre agenda"
 msgstr "Upcoming trips and export to your calendar"
 
 #: app/templates/plans.html:31
+msgid "Un lien de partage, vers tous vos voyages ou vers un seul"
+msgstr "One share link, to all your trips or to a single one"
+
+#: app/templates/plans.html:32
 msgid "Application installable, thème sombre, cinq langues"
 msgstr "Installable app, dark theme, five languages"
 
-#: app/templates/plans.html:32
+#: app/templates/plans.html:33
 msgid "Sans publicité, données privées, open source"
 msgstr "No ads, private data, open source"
 
-#: app/templates/plans.html:34
+#: app/templates/plans.html:35
 msgid "Réservé à Premium"
 msgstr "Premium only"
 
-#: app/templates/plans.html:35
+#: app/templates/plans.html:36
 msgid "Photos sur vos trajets et voyages, avec leurs informations EXIF et GPS"
 msgstr "Photos on your trips and journeys, with their EXIF and GPS data"
 
-#: app/templates/plans.html:36
+#: app/templates/plans.html:37
 msgid "Vue calendrier de vos voyages, mois par mois, du départ au retour"
 msgstr "Calendar view of your trips, month by month, from departure to return"
 
-#: app/templates/billing/index.html:12 app/templates/plans.html:38
+#: app/templates/billing/index.html:12 app/templates/plans.html:39
 msgid "Import par e-mail de vos confirmations de vol ou de train"
 msgstr "Import of your flight or train confirmations by email"
 
-#: app/templates/billing/index.html:10 app/templates/plans.html:40
-msgid "Liens de partage de votre carte, de vos statistiques et de vos voyages"
-msgstr "Share links for your map, statistics and trips"
-
-#: app/templates/plans.html:41
-msgid "Lien vers un voyage précis avec ses photos, EXIF et GPS en option"
-msgstr "Link to a specific trip with its photos, EXIF and GPS optional"
+#: app/templates/billing/index.html:10 app/templates/plans.html:41
+msgid ""
+"Liens de partage illimités, vers votre carte et vos statistiques ou vers "
+"un seul voyage"
+msgstr "Unlimited share links, to your map and statistics or to a single trip"
 
 #: app/templates/billing/index.html:11 app/templates/plans.html:42
 msgid ""
@@ -4907,128 +4912,140 @@ msgstr ""
 
 #: app/templates/share/links.html:14
 msgid ""
-"Vos liens ne sont plus accessibles tant que vous n'êtes pas abonné ; ils "
-"fonctionnent de nouveau dès votre abonnement. Vous pouvez les révoquer à "
-"tout moment."
+"Les liens en pause ne sont plus accessibles ; ils fonctionnent de nouveau"
+" avec Premium. Vous pouvez les révoquer à tout moment."
 msgstr ""
-"Your links are not accessible while you are not subscribed; they work "
-"again as soon as you subscribe. You can revoke them at any time."
+"Paused links are no longer accessible; they work again with Premium. You "
+"can revoke them at any time."
 
-#: app/templates/share/links.html:24
+#: app/templates/share/links.html:18
+msgid ""
+"Vous avez droit à un lien de partage gratuit : vers tous vos voyages (ci-"
+"dessous), ou vers un seul (depuis sa fiche)."
+msgstr ""
+"You get one free share link: to all your trips (below), or to a single "
+"one (from its page)."
+
+#: app/templates/share/links.html:27
 msgid "Par exemple : Famille"
 msgstr "For example: Family"
 
-#: app/templates/share/links.html:35
+#: app/templates/share/links.html:38
 msgid ""
 "Désactivé par défaut : vos dates de départ à venir indiquent quand vous "
 "serez absent."
 msgstr "Off by default: your upcoming departure dates reveal when you'll be away."
 
-#: app/templates/share/links.html:40
+#: app/templates/share/links.html:43
 msgid ""
 "Dates, lieux, mode et distance de chaque trajet, sans les notes ni les "
 "photos."
 msgstr "Dates, places, mode and distance of each trip, without notes or photos."
 
-#: app/templates/share/links.html:53
+#: app/templates/share/links.html:56
 msgid "Mes liens"
 msgstr "My links"
 
-#: app/templates/share/links.html:61 app/templates/share/links.html:81
+#: app/templates/share/links.html:64 app/templates/share/links.html:85
 msgid "Lien sans libellé"
 msgstr "Unlabelled link"
 
-#: app/templates/share/links.html:62 app/templates/share/links.html:125
-#: app/templates/trips/detail.html:158
+#: app/templates/share/links.html:65 app/templates/share/links.html:129
+#: app/templates/trips/detail.html:156
 msgid "Expiré"
 msgstr "Expired"
 
-#: app/templates/share/links.html:65 app/templates/share/links.html:127
-#: app/templates/trips/detail.html:157
+#: app/templates/share/links.html:66 app/templates/share/links.html:130
+#: app/templates/trips/detail.html:155
+msgid "En pause"
+msgstr "Paused"
+
+#: app/templates/share/links.html:69 app/templates/share/links.html:132
+#: app/templates/trips/detail.html:154
 #, python-format
 msgid "Créé le %(date)s"
 msgstr "Created on %(date)s"
 
-#: app/templates/share/links.html:67
+#: app/templates/share/links.html:71
 #, python-format
 msgid "expiré le %(date)s"
 msgstr "expired on %(date)s"
 
-#: app/templates/share/links.html:68 app/templates/trips/detail.html:159
+#: app/templates/share/links.html:72 app/templates/trips/detail.html:157
 #, python-format
 msgid "expire le %(date)s"
 msgstr "expires on %(date)s"
 
-#: app/templates/share/links.html:69 app/templates/trips/detail.html:160
+#: app/templates/share/links.html:73 app/templates/trips/detail.html:158
 msgid "sans expiration"
 msgstr "no expiration"
 
-#: app/templates/share/links.html:71 app/templates/share/links.html:128
-#: app/templates/trips/detail.html:161
+#: app/templates/share/links.html:75 app/templates/share/links.html:133
+#: app/templates/trips/detail.html:159
 #, python-format
 msgid "dernière consultation le %(date)s"
 msgstr "last viewed on %(date)s"
 
-#: app/templates/share/links.html:72 app/templates/share/links.html:128
-#: app/templates/trips/detail.html:162
+#: app/templates/share/links.html:76 app/templates/share/links.html:133
+#: app/templates/trips/detail.html:160
 msgid "jamais consulté"
 msgstr "never viewed"
 
-#: app/templates/share/links.html:74
+#: app/templates/share/links.html:78
 msgid "voyages à venir visibles"
 msgstr "upcoming trips visible"
 
-#: app/templates/share/links.html:75
+#: app/templates/share/links.html:79
 msgid "voyages à venir masqués"
 msgstr "upcoming trips hidden"
 
-#: app/templates/share/links.html:77
+#: app/templates/share/links.html:81
 msgid "liste des trajets visible"
 msgstr "trip list visible"
 
-#: app/templates/share/links.html:78
+#: app/templates/share/links.html:82
 msgid "liste des trajets masquée"
 msgstr "trip list hidden"
 
-#: app/templates/share/links.html:81
+#: app/templates/share/links.html:85
 #, python-format
 msgid "Adresse du lien %(label)s"
 msgstr "Address of link %(label)s"
 
-#: app/templates/share/links.html:87 app/templates/trips/detail.html:172
+#: app/templates/share/links.html:91 app/templates/trips/detail.html:170
 msgid "Ouvrir"
 msgstr "Open"
 
-#: app/templates/share/links.html:92
+#: app/templates/share/links.html:96
 msgid "Masquer les voyages à venir"
 msgstr "Hide upcoming trips"
 
-#: app/templates/share/links.html:92
+#: app/templates/share/links.html:96
 msgid "Montrer les voyages à venir"
 msgstr "Show upcoming trips"
 
-#: app/templates/share/links.html:98
+#: app/templates/share/links.html:102
 msgid "Masquer la liste des trajets"
 msgstr "Hide the trip list"
 
-#: app/templates/share/links.html:98
+#: app/templates/share/links.html:102
 msgid "Montrer la liste des trajets"
 msgstr "Show the trip list"
 
-#: app/templates/share/links.html:103 app/templates/share/links.html:139
-#: app/templates/trips/detail.html:182
+#: app/templates/share/links.html:107 app/templates/share/links.html:144
+#: app/templates/trips/detail.html:180
 msgid "Révoquer"
 msgstr "Revoke"
 
-#: app/templates/share/links.html:111
+#: app/templates/share/links.html:115
 msgid "Aucun lien de partage pour l'instant."
 msgstr "No share links yet."
 
-#: app/templates/share/links.html:113
+#: app/templates/share/links.html:117
 msgid "Liens vers un voyage"
 msgstr "Links to a trip"
 
-#: app/templates/share/links.html:114
+#: app/templates/share/links.html:118
 msgid ""
 "Créez-les depuis la fiche d'un trajet ou d'un voyage : ils ne montrent "
 "que ce voyage, avec ses photos."
@@ -5036,15 +5053,15 @@ msgstr ""
 "Create them from a trip or journey page: they only show that trip, with "
 "its photos."
 
-#: app/templates/share/links.html:129 app/templates/trips/detail.html:163
+#: app/templates/share/links.html:134 app/templates/trips/detail.html:161
 msgid "EXIF et GPS visibles"
 msgstr "EXIF and GPS visible"
 
-#: app/templates/share/links.html:129 app/templates/trips/detail.html:164
+#: app/templates/share/links.html:134 app/templates/trips/detail.html:162
 msgid "EXIF et GPS masqués"
 msgstr "EXIF and GPS hidden"
 
-#: app/templates/share/links.html:147
+#: app/templates/share/links.html:152
 msgid "Aucun lien vers un voyage pour l'instant."
 msgstr "No links to a trip yet."
 
@@ -5753,23 +5770,27 @@ msgstr ""
 " places, modes, distance and photos with their captions. Neither your "
 "notes nor your other trips."
 
-#: app/templates/trips/detail.html:148
-msgid "Le partage d'un voyage est réservé aux abonnés Premium."
-msgstr "Sharing a trip is reserved for Premium subscribers."
-
-#: app/templates/trips/detail.html:168
+#: app/templates/trips/detail.html:166
 msgid "Adresse du lien"
 msgstr "Link address"
 
-#: app/templates/trips/detail.html:177
+#: app/templates/trips/detail.html:175
 msgid "Masquer EXIF et GPS"
 msgstr "Hide EXIF and GPS"
 
-#: app/templates/trips/detail.html:177
+#: app/templates/trips/detail.html:175
 msgid "Montrer EXIF et GPS"
 msgstr "Show EXIF and GPS"
 
-#: app/templates/trips/detail.html:202
+#: app/templates/trips/detail.html:192
+msgid ""
+"Vous avez droit à un lien de partage gratuit, pour ce voyage ou pour tous"
+" vos voyages (page « Partager »)."
+msgstr ""
+"You get one free share link, for this trip or for all your trips (“Share”"
+" page)."
+
+#: app/templates/trips/detail.html:206
 msgid ""
 "Désactivé par défaut : appareil, réglages, date de prise de vue et lieu "
 "exact de chaque photo. Modifiable ensuite."

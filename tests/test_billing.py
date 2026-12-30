@@ -486,45 +486,80 @@ def test_support_requires_premium(auth_client, billing, user, db):
 
 # --- Partage et profil public : fonctions Premium ----------------------------------------------
 
-def test_share_link_creation_requires_premium(auth_client, billing, user, db):
+def test_one_free_share_link_then_premium(auth_client, billing, user, db):
     from app.models import ShareLink
+
+    def labels():
+        return db.session.execute(db.select(ShareLink.label).order_by(ShareLink.id)).scalars().all()
 
     page = auth_client.get("/share").text
-    assert "réservés aux abonnés Premium" in page and 'name="label"' not in page
-    resp = auth_client.post("/share", data={"label": "Famille"})
+    assert "un lien de partage gratuit" in page and 'name="label"' in page
+    auth_client.post("/share", data={"label": "Famille"})
+    page = auth_client.get("/share").text
+    assert "gratuit est déjà utilisé" in page and 'name="label"' not in page and "En pause" not in page
+    resp = auth_client.post("/share", data={"label": "Amis"})
     assert resp.status_code == 302 and resp.location.endswith("/billing/")
-    assert db.session.execute(db.select(ShareLink)).first() is None
+    assert labels() == ["Famille"]
 
     subscribe(user, db)
-    assert 'name="label"' in auth_client.get("/share").text
-    auth_client.post("/share", data={"label": "Famille"})
-    assert db.session.execute(db.select(ShareLink)).scalar_one().label == "Famille"
+    auth_client.post("/share", data={"label": "Amis"})
+    assert labels() == ["Famille", "Amis"]
 
 
-def test_share_links_suspended_without_premium(app, client, user, db):
+def test_free_share_slot_freed_by_revoking_or_expiry(auth_client, billing, user, db):
     from app.models import ShareLink
+
+    auth_client.post("/share", data={"label": "Un"})
+    first = db.session.execute(db.select(ShareLink)).scalar_one()
+    auth_client.post(f"/share/{first.id}/revoke")
+    auth_client.post("/share", data={"label": "Deux"})
+    second = db.session.execute(db.select(ShareLink)).scalar_one()
+    second.expires_at = utcnow() - timedelta(days=1)
+    db.session.commit()
+    auth_client.post("/share", data={"label": "Trois"})
+    third = db.session.execute(db.select(ShareLink).filter_by(label="Trois")).scalar_one()
+    assert auth_client.get(f"/s/{second.token}").status_code == 404
+    assert auth_client.get(f"/s/{third.token}").status_code == 200
+
+
+def test_only_oldest_share_served_after_premium_ends(app, client, user, db):
+    from app.models import ShareLink, TripShare
 
     from .conftest import make_trip
 
-    make_trip(user)
-    link = ShareLink(user_id=user.id)
-    db.session.add(link)
+    trip = make_trip(user)
+    now = utcnow()
+    old = TripShare(user_id=user.id, trip_id=trip.id, created_at=now - timedelta(days=3))
+    link = ShareLink(user_id=user.id, created_at=now - timedelta(days=2))
+    db.session.add_all([old, link])
     db.session.commit()
-    urls = (f"/s/{link.token}", f"/s/{link.token}/stats", f"/api/shared/{link.token}/trips")
-    assert all(client.get(u).status_code == 200 for u in urls)  # sans Stripe : rien n'est réservé
+    paused = (f"/s/{link.token}", f"/s/{link.token}/stats", f"/api/shared/{link.token}/trips")
 
+    def codes():
+        return {client.get(u).status_code for u in paused}, client.get(f"/v/{old.token}").status_code
+    assert codes() == ({200}, 200)  # sans Stripe : rien n'est réservé
     app.config.update(STRIPE_SECRET_KEY="sk_test_x")
-    assert all(client.get(u).status_code == 404 for u in urls)  # Premium absent : lien suspendu
+    assert codes() == ({404}, 200)  # compte gratuit : seul le plus ancien, tous types confondus
     user.premium_granted = True
     db.session.commit()
-    assert all(client.get(u).status_code == 200 for u in urls)  # de retour avec le Premium
-
+    assert codes() == ({200}, 200)
     user.premium_granted = False
     db.session.commit()
     login(client)
-    assert "ne sont plus accessibles" in client.get("/share").text
-    client.post(f"/share/{link.id}/revoke")  # révoquer reste possible
-    assert db.session.execute(db.select(ShareLink)).first() is None
+    page = client.get("/share").text
+    assert page.count("En pause") == 1 and "liens en pause ne sont plus accessibles" in page
+    client.post(f"/share/voyage/{old.id}/revoke")  # révoquer reste possible, et l'autre lien prend la place
+    assert client.get(paused[0]).status_code == 200
+
+
+def test_free_share_of_someone_else_does_not_count(app, auth_client, billing, user, db):
+    from app.models import ShareLink
+
+    other = make_user("bob@example.com")
+    db.session.add(ShareLink(user_id=other.id))
+    db.session.commit()
+    auth_client.post("/share", data={"label": "Le mien"})
+    assert db.session.execute(db.select(ShareLink).filter_by(user_id=user.id)).scalar_one().label == "Le mien"
 
 
 def test_public_profile_requires_premium(auth_client, billing, user, db):
@@ -550,7 +585,7 @@ def test_diamond_marks_premium_features(app, client, user, db):
     assert "fa-gem" not in client.get("/share").text  # sans Stripe : pas de diamant
     app.config.update(STRIPE_SECRET_KEY="sk_test_x")
     menu = client.get("/auth/profile").text
-    assert menu.count("Fonction Premium") >= 3  # partage, support, profil public
+    assert menu.count("Fonction Premium") >= 2  # support, profil public
     about = client.get("/about").text
     assert "fa-gem" in about and "12,00" in about and "Gratuit, sans publicité, et open source" not in about
 

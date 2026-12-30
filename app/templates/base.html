@@ -170,7 +170,7 @@
               <li><a class="dropdown-item" href="{{ url_for('auth.profile') }}">
                 <i class="fa-solid fa-sliders me-2" aria-hidden="true"></i>{{ _("Préférences") }}</a></li>
               <li><a class="dropdown-item" href="{{ url_for('share.links') }}">
-                <i class="fa-solid fa-share-nodes me-2" aria-hidden="true"></i>{{ _("Partager mes voyages") }}{{ diamond() }}</a></li>
+                <i class="fa-solid fa-share-nodes me-2" aria-hidden="true"></i>{{ _("Partager mes voyages") }}</a></li>
               <li><a class="dropdown-item" href="{{ url_for('transfer.index') }}">
                 <i class="fa-solid fa-file-export me-2" aria-hidden="true"></i>{{ _("Importer / exporter") }}</a></li>
               {% if billing_enabled() or (stripe_configured() and current_user.has_subscription) %}

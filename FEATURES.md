@@ -3,11 +3,12 @@
 *Version française : [FEATURES_FR.md](FEATURES_FR.md) · Back to the [README](README.md)*
 
 - Premium subscription (`/billing`, "Premium" in the account menu), paid through Stripe: 2 € a month or 12 € a
-  year by default (prices in `.env`). Photo upload, the trips calendar view, import by email, share links (including links to a single trip), the public profile and support
+  year by default (prices in `.env`). Photo upload, the trips calendar view, import by email, unlimited share links, the public profile and support
   are Premium features, marked everywhere with a diamond (menu, pages, About and home pages). An email
   sent by an account without Premium is not imported: the sender gets a reply saying why, with a link to
-  subscribe. When Premium ends, share
-  links and the public profile are no longer served (visitors get a 404) but are kept, and work again with a
+  subscribe. A free account has one active share link, either to all its trips or to a single one (expired
+  links don't count; revoking it frees the slot). When Premium ends, the oldest link keeps working; the other
+  share links and the public profile are no longer served (visitors get a 404) but are kept, and work again with a
   new subscription; they can still be revoked or removed. Payment happens on
   Stripe's hosted page (Checkout); subscribers then see their invoices (`/billing/invoices`, with the
   hosted invoice and its PDF, and a "Pay" button for an unpaid one) and can stop the subscription, which
@@ -38,7 +39,7 @@
   stays direct, with a password.
   From their preferences, users can change their password (which signs out their other sessions) or delete
   their account. Forgotten password: single-use reset link by email.
-- Read-only share links (Premium), with optional expiry and the date they were last viewed. Visitors get their own
+- Read-only share links (one free, unlimited with Premium), with optional expiry and the date they were last viewed. Visitors get their own
   menu: Map, Statistics (since the beginning, one card per year, badges), Trips (list grouped by journey, if
   the link allows it) and Review. Upcoming trips are hidden by default (they reveal when you're away); an
   option per link shows them, faded and flagged. No notes, photos or home.

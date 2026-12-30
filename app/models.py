@@ -100,6 +100,21 @@ class User(UserMixin, db.Model):
 
         return not billing_enabled() or self.is_premium
 
+    @property
+    def free_share(self):
+        """Lien de partage que sert un compte gratuit : le plus ancien de ses liens non expirés, vers tous ses
+        voyages (ShareLink) ou vers un seul (TripShare). Le révoquer libère la place."""
+        now = utcnow()
+        links = [link for model in (ShareLink, TripShare) for link in db.session.execute(
+            db.select(model).filter(model.user_id == self.id,
+                                    db.or_(model.expires_at.is_(None), model.expires_at > now))).scalars()]
+        return min(links, key=lambda link: (as_utc(link.created_at), link.__tablename__, link.id), default=None)
+
+    @property
+    def can_add_share(self):
+        """Un lien de partage gratuit par compte, autant qu'on veut avec Premium."""
+        return self.has_premium_access or self.free_share is None
+
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 
@@ -490,6 +505,11 @@ class ShareLink(db.Model):
     def is_expired(self):
         return self.expires_at is not None and as_utc(self.expires_at) <= utcnow()
 
+    @property
+    def is_paused(self):
+        """Lien en trop pour un compte gratuit : gardé, mais plus servi jusqu'au retour de Premium."""
+        return not (self.is_expired or self.user.has_premium_access or self.user.free_share is self)
+
     def mark_used(self):
         now = utcnow()
         if self.last_used_at is None or now - as_utc(self.last_used_at) >= self.USAGE_RESOLUTION:
@@ -498,11 +518,9 @@ class ShareLink(db.Model):
 
     @classmethod
     def active(cls, token):
-        """Lien valide (existant, non expiré, compte non bloqué et Premium) correspondant au jeton, sinon None.
-
-        Sans Premium, les liens restent enregistrés mais ne sont plus servis : ils reviennent avec l'abonnement."""
+        """Lien valide (existant, non expiré, compte non bloqué, pas en pause) correspondant au jeton, sinon None."""
         link = db.session.execute(db.select(cls).filter_by(token=token)).scalar_one_or_none()
-        if link is None or link.is_expired or link.user.is_blocked or not link.user.has_premium_access:
+        if link is None or link.is_expired or link.user.is_blocked or link.is_paused:
             return None
         return link
 
@@ -534,6 +552,7 @@ class TripShare(db.Model):
     )
 
     is_expired = ShareLink.is_expired
+    is_paused = ShareLink.is_paused
     mark_used = ShareLink.mark_used
     USAGE_RESOLUTION = ShareLink.USAGE_RESOLUTION
 
@@ -550,9 +569,9 @@ class TripShare(db.Model):
 
     @classmethod
     def active(cls, token):
-        """Lien valide (non expiré, compte non bloqué et Premium) correspondant au jeton, sinon None."""
+        """Lien valide (non expiré, compte non bloqué, pas en pause) correspondant au jeton, sinon None."""
         share = db.session.execute(db.select(cls).filter_by(token=token)).scalar_one_or_none()
-        if share is None or share.is_expired or share.user.is_blocked or not share.user.has_premium_access:
+        if share is None or share.is_expired or share.user.is_blocked or share.is_paused:
             return None
         return share
 

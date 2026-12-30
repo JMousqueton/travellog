@@ -38,7 +38,7 @@ in review. In French, English, Spanish, German and Italian.
 - **Private by design**: no ads, every library bundled (no CDN), self-hosted analytics you can refuse,
   export and account deletion at any time.
 - **Premium** (Stripe, 2 € a month or 12 € a year by default): photos, the trips calendar, import by email,
-  share links (including links to a single trip), public profile and support. Without a Stripe key, everything is free.
+  unlimited share links (one is free), public profile and support. Without a Stripe key, everything is free.
 
 Every feature in detail: [FEATURES.md](FEATURES.md).
 
