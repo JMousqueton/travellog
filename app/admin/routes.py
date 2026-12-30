@@ -7,6 +7,7 @@ from flask_babel import gettext as _
 from flask_login import current_user
 
 from ..auth.forms import PublicProfileForm
+from ..billing import endings
 from ..billing.stripe_sync import delete_customer
 from ..extensions import db
 from ..mail_import.processing import forget_user
@@ -83,9 +84,25 @@ def toggle_block(user_id):
         return redirect(url_for("admin.users"))
     user.is_blocked = not user.is_blocked
     db.session.commit()
+    if user.is_blocked:
+        _end_subscription(user)
     flash(_("Le compte %(email)s est bloqué.", email=user.email) if user.is_blocked
           else _("Le compte %(email)s est débloqué.", email=user.email), "success")
     return redirect(url_for("admin.users"))
+
+
+def _end_subscription(user):
+    """Compte bloqué : l'abonnement s'arrête aussitôt, la période restante est remboursée sauf manquement grave."""
+    ending = endings.request_ending(user, "blocked", refund=request.form.get("no_refund") != "1")
+    if ending is None:
+        return
+    if not endings.process_ending(ending.id):
+        flash(_("L'abonnement n'a pas pu être arrêté ou remboursé entièrement : nouvel essai chaque nuit (référence %(id)s).",
+                id=ending.id), "warning")
+    elif endings.refund_text(ending):
+        flash(_("Abonnement arrêté, %(amount)s remboursés.", amount=endings.refund_text(ending)), "success")
+    else:
+        flash(_("Abonnement arrêté, sans remboursement."), "success")
 
 
 @bp.route("/users/<int:user_id>/premium", methods=["POST"])

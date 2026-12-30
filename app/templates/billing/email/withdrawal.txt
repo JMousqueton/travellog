@@ -1,0 +1,16 @@
+{{ _("Bonjour,") }}
+
+{{ _("Nous avons bien reçu votre rétractation du contrat d'abonnement Premium de %(site)s.", site=site) }}
+
+{{ _("Nom :") }} {{ name }}
+{{ _("Compte :") }} {{ email }}
+{{ _("Contrat :") }} {{ plan }}
+{{ _("Souscrit le :") }} {{ subscribed }}
+{{ _("Rétractation reçue le :") }} {{ requested }}
+{{ _("Référence :") }} {{ number }}
+
+{% if not done %}{{ _("Votre abonnement va être arrêté et le remboursement sera fait sur la carte utilisée, au plus tard 14 jours après votre rétractation.") }}
+{% elif amount %}{{ _("Votre abonnement est arrêté. Un remboursement de %(amount)s (prix payé, moins la part de la période écoulée) a été demandé sur la carte utilisée ; votre banque peut mettre quelques jours à l'afficher.", amount=amount) }}
+{% else %}{{ _("Votre abonnement est arrêté. Aucun paiement n'était à rembourser.") }}
+{% endif %}
+{{ _("Votre compte et vos voyages sont conservés. Gardez cet e-mail comme preuve de votre rétractation.") }}

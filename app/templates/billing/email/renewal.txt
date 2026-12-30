@@ -1,0 +1,13 @@
+{{ _("Bonjour,") }}
+
+{{ _("Votre abonnement Premium annuel à %(site)s se renouvellera automatiquement pour un an le %(date)s.", site=site, date=renewal) }}{% if amount %} {{ _("Montant : %(amount)s.", amount=amount) }}{% endif %}
+
+
+============================================================
+{{ _("DATE LIMITE POUR REFUSER LE RENOUVELLEMENT : %(date)s", date=deadline) }}
+============================================================
+
+{{ _("Pour le refuser, ouvrez la page Premium et choisissez « Arrêter mon abonnement ». C'est gratuit, et votre accès reste actif jusqu'à la fin de la période payée :") }}
+{{ url }}
+
+{{ _("Si vous souhaitez continuer, vous n'avez rien à faire.") }}

@@ -65,7 +65,12 @@ def _maintenance():
     summary = (f"{geocode} géocodage(s) expiré(s), {links} lien(s) de partage expiré(s), {mails} e-mail(s) d'import "
                f"anciens, {history} exécution(s) anciennes")
     if current_app.config["STRIPE_SECRET_KEY"]:
-        summary += f", {_resync_expired_subscriptions()} abonnement(s) relu(s)"
+        from .billing.endings import process_pending
+        from .billing.renewal import send_renewal_notices
+
+        done, left = process_pending()
+        summary += (f", {_resync_expired_subscriptions()} abonnement(s) relu(s), {done} résiliation(s) traitée(s)"
+                    f" ({left} en attente), {send_renewal_notices()} rappel(s)")
     from .review_email import send_year_reviews
 
     reviews = send_year_reviews()

@@ -13,7 +13,12 @@
   paiement se fait sur la page hébergée de Stripe (Checkout) ; l'abonné voit ensuite ses factures
   (`/billing/invoices`, avec la facture en ligne et son PDF, et un bouton « Payer » pour une facture
   impayée) et peut arrêter l'abonnement, qui prend alors fin à l'échéance de la période payée sans nouveau
-  prélèvement, ou le reprendre d'ici là. Un paiement refusé laisse l'accès le temps que Stripe réessaie. Les
+  prélèvement, ou le reprendre d'ici là. Un paiement refusé laisse l'accès le temps que Stripe réessaie.
+  Pendant 14 jours (prolongés au jour ouvrable suivant), l'abonné peut se rétracter en ligne
+  (`/billing/withdraw`) : l'abonnement s'arrête aussitôt, la part non utilisée est remboursée et un accusé de
+  réception part par e-mail. Bloquer un compte arrête aussi son abonnement, avec remboursement sauf choix
+  contraire de l'administrateur. Les abonnés annuels reçoivent un rappel 60 jours avant le renouvellement. Ce que
+  Stripe n'a pas pu traiter est repris chaque nuit, et les administrateurs sont prévenus par e-mail. Les
   administrateurs peuvent offrir le Premium (bouton en forme de diamant dans l'onglet des utilisateurs). La
   suppression d'un compte supprime son client Stripe, ce qui résilie aussitôt l'abonnement. Sans
   `STRIPE_SECRET_KEY`, la fonction est désactivée et rien n'est réservé. Les administrateurs peuvent aussi rendre

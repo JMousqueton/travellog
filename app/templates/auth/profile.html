@@ -252,6 +252,9 @@
         <p class="text-body-secondary">
           {{ _("Votre compte, vos voyages et vos liens de partage seront définitivement supprimés. Cette action est irréversible.") }}
         </p>
+        {% if current_user.has_subscription %}
+        <p class="small">{{ _("Votre abonnement Premium s'arrêtera aussitôt et la période en cours ne sera pas remboursée. Si vous êtes encore dans le délai de rétractation, rétractez-vous d'abord depuis la page Premium.") }}</p>
+        {% endif %}
         <form method="post" action="{{ url_for('auth.delete_account') }}" novalidate>
           {{ delete_form.hidden_tag() }}
           {{ field(delete_form.delete_password, help=_("Confirmez avec votre mot de passe."),

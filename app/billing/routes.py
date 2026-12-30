@@ -1,13 +1,13 @@
 import stripe
 from flask import abort, current_app, flash, redirect, render_template, request, url_for
-from flask_babel import format_currency, format_percent
+from flask_babel import force_locale, format_currency, format_percent
 from flask_babel import gettext as _
 from flask_login import current_user, login_required
 
 from ..extensions import csrf, db, limiter
 from ..i18n import format_day
 from . import billing_enabled, bp, stripe_configured
-from . import stripe_sync
+from . import endings, stripe_sync
 
 # Événements qui déclenchent une relecture de l'abonnement du client.
 SYNC_EVENTS = {
@@ -22,7 +22,8 @@ SYNC_EVENTS = {
 
 # Toutes les fonctions gratuites (réglage d'administration) : plus de nouvel abonnement, mais les abonnés
 # gardent la main sur leur abonnement en cours, et Stripe continue de notifier ses changements.
-FREE_MODE_ENDPOINTS = {"billing.webhook", "billing.invoices", "billing.cancel", "billing.resume"}
+FREE_MODE_ENDPOINTS = {"billing.webhook", "billing.invoices", "billing.cancel", "billing.resume",
+                       "billing.withdraw"}
 
 
 @bp.before_request
@@ -45,7 +46,8 @@ def index():
     return render_template(
         "billing/index.html",
         monthly=format_currency(monthly, currency), yearly=format_currency(yearly, currency),
-        saving=format_percent(saving) if saving >= 0.01 else None)
+        saving=format_percent(saving) if saving >= 0.01 else None,
+        can_withdraw=endings.can_withdraw(current_user), pending=endings.pending_ending(current_user))
 
 
 @bp.route("/checkout", methods=["POST"])
@@ -55,8 +57,15 @@ def checkout():
     plan = request.form.get("plan")
     if plan not in stripe_sync.PLANS:
         abort(400)
+    if request.form.get("immediate_access") != "1":
+        flash(_("Cochez la case sous les tarifs pour vous abonner."), "warning")
+        return redirect(url_for(".index"))
     if current_user.has_subscription:
         flash(_("Vous êtes déjà abonné."), "info")
+        return redirect(url_for(".index"))
+    pending = endings.pending_ending(current_user)
+    if pending is not None and not endings.process_ending(pending.id):
+        flash(_("Votre abonnement précédent est en cours d'arrêt. Réessayez plus tard."), "warning")
         return redirect(url_for(".index"))
     try:
         url = stripe_sync.create_checkout_session(
@@ -131,6 +140,40 @@ def cancel():
 @login_required
 def resume():
     return _set_cancel(False)
+
+
+def _plan_name(yearly):
+    return _("Abonnement annuel") if yearly else _("Abonnement mensuel")
+
+
+@bp.route("/withdraw", methods=["GET", "POST"])
+@login_required
+@limiter.limit("20 per hour", methods=["POST"])
+def withdraw():
+    """Rétractation en ligne (14 jours) : déclaration, confirmation, puis accusé de réception par e-mail."""
+    user = current_user._get_current_object()
+    if not endings.can_withdraw(user):
+        flash(_("Aucun abonnement ne peut faire l'objet d'une rétractation en ligne."), "info")
+        return redirect(url_for(".index"))
+    yearly = user.subscription_interval == "year"
+    # Une seule ligne : le nom est repris dans un e-mail.
+    name = " ".join(request.form.get("name", "").split())[:120]
+    if request.method == "GET" or not name or request.form.get("confirm") != "1":
+        return render_template("billing/withdraw.html", plan=_plan_name(yearly), name=name, review=bool(name),
+                               deadline=endings.withdrawal_deadline(user.subscribed_at))
+    subscribed_at = user.subscribed_at
+    ending = endings.request_ending(user, "withdrawal")
+    if ending is None:  # double envoi : la première demande est déjà enregistrée
+        return redirect(url_for(".index"))
+    endings.process_ending(ending.id)
+    with force_locale(user.locale):
+        plan = _plan_name(yearly)
+    sent = endings.send_acknowledgement(user, ending, name, plan, subscribed_at)
+    flash(_("Votre rétractation est enregistrée. Un accusé de réception vous a été envoyé par e-mail.") if sent
+          else _("Votre rétractation est enregistrée sous la référence %(id)s, mais l'accusé de réception n'a pas pu être envoyé : contactez-nous.", id=ending.id),
+          "success" if sent else "warning")
+    # Tout étant gratuit, la page Premium n'existe plus sans abonnement.
+    return redirect(url_for(".index") if billing_enabled() else url_for("auth.profile"))
 
 
 @bp.route("/webhook", methods=["POST"])

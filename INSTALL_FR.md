@@ -110,7 +110,7 @@ Premium (Stripe) :
 
 1. Placez la clé secrète dans `.env` (`STRIPE_SECRET_KEY`, `sk_test_…` pour les essais, `sk_live_…` ou une clé
    restreinte `rk_live_…` en production). Une clé restreinte doit avoir l'écriture sur Products, Prices,
-   Customers, Checkout Sessions et Subscriptions, et la lecture sur Invoices. Gardez la clé de test dans le
+   Customers, Checkout Sessions, Subscriptions et Refunds, et la lecture sur Invoices et PaymentIntents. Gardez la clé de test dans le
    `.env` d'une copie de développement, jamais à côté de la clé live.
 2. Le produit (« Voyage Voyage Premium », code fiscal `STRIPE_TAX_CODE`) et les tarifs sont créés par
    l'application à la première utilisation, d'après `PREMIUM_PRICE_MONTHLY`, `PREMIUM_PRICE_YEARLY` et

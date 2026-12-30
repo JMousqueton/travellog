@@ -109,7 +109,7 @@ Premium (Stripe):
 
 1. Put the secret key in `.env` (`STRIPE_SECRET_KEY`, `sk_test_…` for testing, `sk_live_…` or a restricted
    `rk_live_…` in production). A restricted key needs write access to Products, Prices, Customers, Checkout
-   Sessions and Subscriptions, and read access to Invoices. Keep the test key in a development copy's
+   Sessions, Subscriptions and Refunds, and read access to Invoices and PaymentIntents. Keep the test key in a development copy's
    `.env`, never next to the live one.
 2. The product ("Voyage Voyage Premium", tax code `STRIPE_TAX_CODE`) and the prices are created by the
    application on first use, from `PREMIUM_PRICE_MONTHLY`, `PREMIUM_PRICE_YEARLY` and `PREMIUM_CURRENCY`.

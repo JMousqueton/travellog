@@ -102,7 +102,14 @@
                       <li>{{ _("Les sessions ouvertes sont fermées et la connexion est refusée.") }}</li>
                       <li>{{ _("Le profil public, les liens de partage et le calendrier deviennent inaccessibles.") }}</li>
                       <li>{{ _("Les e-mails transférés ne sont plus importés.") }}</li>
+                      {% if user.subscription_status in user.PREMIUM_STATUSES %}<li>{{ _("L'abonnement Premium s'arrête aussitôt et la période restante est remboursée.") }}</li>{% endif %}
                     </ul>
+                    {% if user.subscription_status in user.PREMIUM_STATUSES %}
+                    <div class="form-check small mb-2">
+                      <input class="form-check-input" type="checkbox" name="no_refund" value="1" id="noRefund-{{ user.id }}">
+                      <label class="form-check-label" for="noRefund-{{ user.id }}">{{ _("Manquement grave : ne pas rembourser") }}</label>
+                    </div>
+                    {% endif %}
                     <p class="text-body-secondary small mb-0">{{ _("Aucune donnée n'est supprimée : le compte peut être débloqué à tout moment.") }}</p>
                   </div>
                   <div class="modal-footer border-0 pt-0 justify-content-center gap-2 pb-4">

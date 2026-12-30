@@ -53,6 +53,8 @@ class User(UserMixin, db.Model):
     subscription_interval = db.Column(db.String(10), nullable=True)  # month, year
     premium_until = db.Column(db.DateTime(timezone=True), nullable=True)  # fin de la période payée
     cancel_at_period_end = db.Column(db.Boolean, nullable=False, default=False, server_default="0")
+    subscribed_at = db.Column(db.DateTime(timezone=True), nullable=True)  # début du contrat : délai de rétractation
+    renewal_notice_for = db.Column(db.DateTime(timezone=True), nullable=True)  # échéance annuelle déjà rappelée
     # Bilan de l'année envoyé par e-mail fin décembre (désactivable) ; dernière année envoyée.
     review_emails = db.Column(db.Boolean, nullable=False, default=True, server_default="1")
     review_email_year = db.Column(db.Integer, nullable=True)
@@ -133,6 +135,24 @@ class User(UserMixin, db.Model):
 
     def __repr__(self):
         return f"<User {self.email}>"
+
+
+class SubscriptionEnding(db.Model):
+    """Fin immédiate d'un abonnement, avec remboursement au prorata (voir app/billing/endings.py). Gardée sans
+    lien avec le compte si celui-ci est supprimé, pour que le remboursement aille à son terme."""
+    __tablename__ = "subscription_endings"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    reason = db.Column(db.String(20), nullable=False)  # withdrawal, blocked
+    refund = db.Column(db.Boolean, nullable=False, default=True)
+    stripe_customer_id = db.Column(db.String(64), nullable=False)
+    stripe_subscription_id = db.Column(db.String(64), nullable=True)
+    requested_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
+    done_at = db.Column(db.DateTime(timezone=True), nullable=True)  # NULL : à (re)traiter
+    amount = db.Column(db.Integer, nullable=True)  # centimes remboursés
+    currency = db.Column(db.String(3), nullable=True)
+    error = db.Column(db.String(255), nullable=True)
 
 
 def _reset_serializer():

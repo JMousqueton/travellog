@@ -208,6 +208,7 @@ def apply_subscription(user, sub):
     if sub is None:
         user.subscription_status = user.subscription_interval = user.premium_until = None
         user.cancel_at_period_end = False
+        user.subscribed_at = None
         return
     item = sub["items"]["data"][0] if sub.get("items", {}).get("data") else {}
     # Selon la version de l'API, la fin de période est portée par l'élément ou par l'abonnement.
@@ -216,6 +217,8 @@ def apply_subscription(user, sub):
     user.subscription_interval = ((item.get("price") or {}).get("recurring") or {}).get("interval")
     user.premium_until = datetime.fromtimestamp(end, timezone.utc) if end else None
     user.cancel_at_period_end = bool(sub.get("cancel_at_period_end"))
+    start = sub.get("start_date") or sub.get("created")
+    user.subscribed_at = datetime.fromtimestamp(start, timezone.utc) if start else None
 
 
 def sync_customer(customer_id):

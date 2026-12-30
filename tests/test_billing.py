@@ -92,18 +92,26 @@ def test_checkout_redirects_to_stripe(auth_client, billing, monkeypatch):
     calls = []
     monkeypatch.setattr(stripe_sync, "create_checkout_session",
                         lambda user, plan, **kw: calls.append((user.email, plan, kw)) or "https://checkout.stripe.com/c/pay/x")
-    resp = auth_client.post("/billing/checkout", data={"plan": "monthly"})
+    resp = auth_client.post("/billing/checkout", data={"plan": "monthly", "immediate_access": "1"})
     assert resp.status_code == 303 and resp.location == "https://checkout.stripe.com/c/pay/x"
     assert calls[0][:2] == ("alice@example.com", "monthly")
     assert "{CHECKOUT_SESSION_ID}" in calls[0][2]["success_url"]
     assert auth_client.post("/billing/checkout", data={"plan": "lifetime"}).status_code == 400
 
 
+def test_checkout_requires_immediate_access_request(auth_client, billing, monkeypatch):
+    monkeypatch.setattr(stripe_sync, "create_checkout_session", lambda *a, **kw: pytest.fail("pas de consentement"))
+    page = auth_client.get("/billing/").text
+    assert 'name="immediate_access"' in page and "/terms" not in page
+    resp = auth_client.post("/billing/checkout", data={"plan": "monthly"})
+    assert resp.status_code == 302 and resp.location.endswith("/billing/")
+
+
 def test_checkout_refused_when_already_subscribed(auth_client, billing, user, db, monkeypatch):
     stripe_sync.apply_subscription(user, subscription())
     db.session.commit()
     monkeypatch.setattr(stripe_sync, "create_checkout_session", lambda *a, **kw: pytest.fail("déjà abonné"))
-    resp = auth_client.post("/billing/checkout", data={"plan": "yearly"})
+    resp = auth_client.post("/billing/checkout", data={"plan": "yearly", "immediate_access": "1"})
     assert resp.status_code == 302 and resp.location.endswith("/billing/")
 
 
@@ -111,7 +119,7 @@ def test_checkout_stripe_error(auth_client, billing, monkeypatch):
     def boom(*a, **kw):
         raise stripe.APIConnectionError("réseau")
     monkeypatch.setattr(stripe_sync, "create_checkout_session", boom)
-    resp = auth_client.post("/billing/checkout", data={"plan": "monthly"}, follow_redirects=True)
+    resp = auth_client.post("/billing/checkout", data={"plan": "monthly", "immediate_access": "1"}, follow_redirects=True)
     assert "momentanément indisponible" in resp.text
 
 
@@ -201,7 +209,7 @@ def test_free_mode_opens_everything_and_hides_premium(app, client, user, db, bil
     assert db.session.get(User, user.id).has_premium_access
     assert client.get("/plans").status_code == 404
     assert client.get("/billing/").status_code == 404  # pas d'abonné : plus d'offre
-    assert client.post("/billing/checkout", data={"plan": "monthly"}).status_code == 404
+    assert client.post("/billing/checkout", data={"plan": "monthly", "immediate_access": "1"}).status_code == 404
     assert 'href="/billing/"' not in client.get("/about").text
     # Stripe continue de notifier les changements d'abonnement.
     monkeypatch.setattr(stripe_sync, "fetch_subscription", lambda customer: subscription())

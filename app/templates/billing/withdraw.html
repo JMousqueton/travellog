@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Se rétracter du contrat") }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-10 col-lg-7">
+    <h1 class="h3 fw-bold mb-3">{{ _("Se rétracter du contrat") }}</h1>
+    <form method="post" class="card shadow-soft">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="card-body p-4">
+        {% if review %}<p>{{ _("Vérifiez ces informations, puis confirmez votre rétractation.") }}</p>
+        {% else %}<p>{{ _("Vous pouvez vous rétracter jusqu'au %(date)s inclus, sans vous justifier.", date=deadline|day) }}</p>{% endif %}
+        <dl class="mb-3">
+          <dt>{{ _("Contrat :") }}</dt><dd>{{ plan }}</dd>
+          <dt>{{ _("Souscrit le :") }}</dt><dd>{{ current_user.subscribed_at|day }}</dd>
+          <dt>{{ _("Accusé de réception envoyé à :") }}</dt><dd>{{ current_user.email }}</dd>
+          {% if review %}<dt>{{ _("Nom :") }}</dt><dd class="mb-0">{{ name }}</dd>{% endif %}
+        </dl>
+        {% if review %}
+        <input type="hidden" name="name" value="{{ name }}">
+        <p class="text-body-secondary small">{{ _("L'abonnement s'arrête aussitôt. Vous êtes remboursé du prix payé, moins la part de la période déjà écoulée, sur la carte utilisée. Votre compte et vos voyages sont conservés.") }}</p>
+        <button type="submit" name="confirm" value="1" class="btn btn-danger rounded-pill px-4">{{ _("Confirmer la rétractation") }}</button>
+        {% else %}
+        <div class="mb-3">
+          <label class="form-label" for="name">{{ _("Votre nom") }}</label>
+          <input class="form-control" type="text" id="name" name="name" maxlength="120" autocomplete="name" required>
+        </div>
+        <button type="submit" class="btn btn-primary rounded-pill px-4">{{ _("Continuer") }}</button>
+        {% endif %}
+        <a href="{{ url_for('billing.index') }}" class="btn btn-light rounded-pill px-4">{{ _("Annuler") }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

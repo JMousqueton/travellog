@@ -84,7 +84,8 @@
       <li>{{ _("Compte et contenus : tant que votre compte existe. Supprimer votre compte efface immédiatement vos données et vos photos du site.") }}</li>
       <li>{{ _("Sauvegardes : des copies de sécurité sont faites chaque nuit et conservées %(days)s jours au plus ; vos données y disparaissent donc au plus tard %(days)s jours après leur suppression.", days=backup_days) }}</li>
       {% if config.IMPORT_ADDRESS %}<li>{{ _("Import par e-mail : un e-mail importé est supprimé de la boîte aussitôt ; le journal des e-mails importés ou ignorés (expéditeur, objet) est conservé %(days)s jours. Un e-mail qui n'a pas pu être lu est conservé, avec son ticket, jusqu'à son traitement. Supprimer votre compte efface aussi ces journaux et ces tickets.", days=config.MAIL_IMPORT_LOG_DAYS) }}</li>{% endif %}
-      {% if stripe_configured() %}<li>{{ _("Abonnement : tant que votre compte existe. Supprimer votre compte supprime aussi votre client Stripe ; les factures sont toutefois conservées 10 ans, comme la loi l'impose.") }}</li>{% endif %}
+      {% if stripe_configured() %}<li>{{ _("Abonnement : tant que votre compte existe. Supprimer votre compte supprime aussi votre client Stripe ; les factures sont toutefois conservées 10 ans, comme la loi l'impose.") }}
+        {{ _("La trace d'une rétractation ou d'un remboursement (date, montant, identifiant Stripe) est gardée sans lien avec votre compte après sa suppression.") }}</li>{% endif %}
       <li>{{ _("Journaux du serveur web : %(days)s jours.", days=log_days) }}</li>
       <li>{{ _("Mesure d'audience : 25 mois au plus.") }}</li>
       <li>{{ _("Cache des recherches de lieux (sans lien avec votre compte) : %(days)s jours.", days=geocode_days) }}</li>

@@ -25,7 +25,11 @@
       <i class="fa-solid fa-gift me-2" aria-hidden="true"></i>{{ _("Toutes les fonctions sont gratuites pour le moment : votre abonnement n'est plus nécessaire, vous pouvez l'arrêter ci-dessous.") }}
     </div>
     {% endif %}
-    {% if current_user.has_subscription %}
+    {% if pending %}
+    <div class="alert alert-info" role="status">
+      {{ _("Votre demande de fin d'abonnement (référence %(id)s) est enregistrée. Elle est en cours de traitement.", id=pending.id) }}
+    </div>
+    {% elif current_user.has_subscription %}
     <div class="card shadow-soft">
       <div class="card-body p-4">
         <p class="mb-2">
@@ -54,6 +58,10 @@
           {% else %}
           <button type="button" class="btn btn-outline-danger rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#cancelModal">
             <i class="fa-solid fa-circle-stop me-1" aria-hidden="true"></i>{{ _("Arrêter mon abonnement") }}</button>
+          {% endif %}
+          {% if can_withdraw %}
+          <a href="{{ url_for('billing.withdraw') }}" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>{{ _("Se rétracter du contrat") }}</a>
           {% endif %}
         </div>
       </div>
@@ -85,26 +93,36 @@
       <i class="fa-solid fa-file-invoice me-1" aria-hidden="true"></i>{{ _("Mes factures") }}</a>
     {% endif %}
     {% else %}
-    <div class="row g-4">
-      {% for plan, price, period, note in [
-           ("monthly", monthly, _("par mois"), _("Sans engagement, résiliable à tout moment.")),
-           ("yearly", yearly, _("par an"), _("Économisez %(saving)s par rapport au mois.", saving=saving) if saving else _("Un seul paiement par an.")),
-         ] %}
-      <div class="col-sm-6">
-        <form method="post" action="{{ url_for('billing.checkout') }}" class="card shadow-soft h-100">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <input type="hidden" name="plan" value="{{ plan }}">
-          <div class="card-body p-4 d-flex flex-column">
-            <h2 class="h5 fw-semibold">{% if plan == "yearly" %}{{ _("Annuel") }}{% else %}{{ _("Mensuel") }}{% endif %}</h2>
-            <p class="mb-1"><span class="display-6 fw-bold">{{ price }}</span> <span class="text-body-secondary">{{ period }}</span></p>
-            <p class="text-body-secondary small flex-grow-1">{{ note }}</p>
-            <button type="submit" class="btn {% if plan == 'yearly' %}btn-primary{% else %}btn-outline-primary{% endif %} rounded-pill px-4"
-                    data-loading-text="{{ _('Redirection…') }}">{{ _("S'abonner") }}</button>
+    <form method="post" action="{{ url_for('billing.checkout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="row g-4">
+        {% for plan, price, period, note in [
+             ("monthly", monthly, _("par mois"), _("Sans engagement, résiliable à tout moment.")),
+             ("yearly", yearly, _("par an"), _("Économisez %(saving)s par rapport au mois.", saving=saving) if saving else _("Un seul paiement par an.")),
+           ] %}
+        <div class="col-sm-6">
+          <div class="card shadow-soft h-100">
+            <div class="card-body p-4 d-flex flex-column">
+              <h2 class="h5 fw-semibold">{% if plan == "yearly" %}{{ _("Annuel") }}{% else %}{{ _("Mensuel") }}{% endif %}</h2>
+              <p class="mb-1"><span class="display-6 fw-bold">{{ price }}</span> <span class="text-body-secondary">{{ period }}</span></p>
+              <p class="text-body-secondary small flex-grow-1">{{ note }}</p>
+              <button type="submit" name="plan" value="{{ plan }}"
+                      class="btn {% if plan == 'yearly' %}btn-primary{% else %}btn-outline-primary{% endif %} rounded-pill px-4"
+                      data-loading-text="{{ _('Redirection…') }}">{{ _("S'abonner") }}</button>
+            </div>
           </div>
-        </form>
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
-    </div>
+      {# Demande expresse d'accès immédiat : le remboursement en cas de rétractation est alors au prorata
+         (article L221-25 du Code de la consommation). #}
+      <div class="form-check mt-4">
+        <input class="form-check-input" type="checkbox" name="immediate_access" value="1" id="immediate_access" required>
+        <label class="form-check-label" for="immediate_access">
+          {{ _("Je demande l'accès immédiat à Premium. Je garde 14 jours pour me rétracter, avec un remboursement au prorata de la période restante.") }}
+        </label>
+      </div>
+    </form>
     <p class="form-text mt-3"><i class="fa-solid fa-lock me-1" aria-hidden="true"></i>{{ _("Paiement sécurisé par Stripe. Vos coordonnées bancaires ne transitent pas par %(site)s.", site=config.SITE_NAME) }}</p>
     {% if current_user.stripe_customer_id %}
     <a href="{{ url_for('billing.invoices') }}">{{ _("Mes factures") }}</a>

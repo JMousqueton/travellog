@@ -12,7 +12,11 @@
   Stripe's hosted page (Checkout); subscribers then see their invoices (`/billing/invoices`, with the
   hosted invoice and its PDF, and a "Pay" button for an unpaid one) and can stop the subscription, which
   then ends at the close of the paid period with no further charge, or resume it until then. A failed
-  payment keeps access while Stripe retries. Administrators can give Premium for free (gem button in the
+  payment keeps access while Stripe retries. For 14 days (extended to the next working day), subscribers can
+  withdraw from the contract online (`/billing/withdraw`): the subscription ends at once, the unused part is
+  refunded and an acknowledgement is emailed. Blocking an account also ends its subscription, with a refund
+  unless the administrator opts out. Yearly subscribers get an email 60 days before renewal. Requests Stripe
+  couldn't process are retried every night and administrators are emailed. Administrators can give Premium for free (gem button in the
   users tab). Deleting an account deletes its Stripe customer, which cancels the subscription at once.
   Without `STRIPE_SECRET_KEY`, billing is off and nothing is restricted. Administrators can also make every
   feature free (Administration › Settings, "All features free", off by default, asked for confirmation): Premium
