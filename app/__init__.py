@@ -63,6 +63,10 @@ def create_app(config_name=None):
 
     from . import models  # noqa: F401  (enregistre les modèles pour les migrations)
     from . import photos  # noqa: F401  (suppression des fichiers à la validation)
+    from .auth import last_login
+
+    last_login.init_app(app)
+
     from .admin import bp as admin_bp
     from .api import bp as api_bp
     from .auth import bp as auth_bp

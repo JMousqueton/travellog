@@ -9,6 +9,7 @@
     <p class="small text-body-secondary mb-0">
       {{ ngettext("%(num)s trajet", "%(num)s trajets", trip_count) }} · {{ total_km|distance }}
       · {{ _("Inscription") }} {{ user.created_at|day }}
+      {% if user.last_login_at %}· {{ _("Dernière connexion") }} {{ user.last_login_at|moment }}{% endif %}
     </p>
   </div>
   <a class="btn btn-outline-secondary btn-sm rounded-pill px-3" href="{{ url_for('admin.users') }}">

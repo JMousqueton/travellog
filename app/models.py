@@ -59,6 +59,8 @@ class User(UserMixin, db.Model):
     # Premium offert par un administrateur, sans abonnement.
     premium_granted = db.Column(db.Boolean, nullable=False, default=False, server_default="0")
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
+    # Tenue à jour par app/auth/last_login.py ; NULL tant que le compte ne s'est pas reconnecté depuis l'ajout.
+    last_login_at = db.Column(db.DateTime(timezone=True), nullable=True)
 
     trips = db.relationship("Trip", back_populates="user", cascade="all, delete-orphan", lazy="dynamic")
     journeys = db.relationship("Journey", cascade="all, delete-orphan", lazy="dynamic")

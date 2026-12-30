@@ -12,6 +12,7 @@
           <th scope="col">{{ _("Adresse e-mail") }}</th>
           <th scope="col">{{ _("Profil public") }}</th>
           <th scope="col">{{ _("Inscription") }}</th>
+          <th scope="col">{{ _("Dernière connexion") }}</th>
           <th scope="col">{{ _("Langue") }}</th>
           <th scope="col" class="text-end">{{ _("Voyages") }}</th>
           <th scope="col"><span class="visually-hidden">{{ _("Actions") }}</span></th>
@@ -64,6 +65,7 @@
             </div>
           </td>
           <td class="text-nowrap">{{ user.created_at|day }}</td>
+          <td class="text-nowrap">{% if user.last_login_at %}{{ user.last_login_at|moment }}{% else %}<span class="text-body-secondary">—</span>{% endif %}</td>
           <td>{{ user.locale }}</td>
           <td class="text-end"><a href="{{ url_for('admin.user_trips', user_id=user.id) }}" aria-label="{{ ngettext('%(num)s trajet de %(email)s', '%(num)s trajets de %(email)s', trip_count, email=user.email) }}">{{ trip_count }}</a></td>
           <td class="text-end">

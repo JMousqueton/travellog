@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: travel VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-02 22:09+0000\n"
+"POT-Creation-Date: 2026-12-30 17:29+0000\n"
 "PO-Revision-Date: 2026-10-24 19:57+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -26,43 +26,43 @@ msgstr "Bitte melde dich an, um diese Seite aufzurufen."
 msgid "Authentification requise."
 msgstr "Anmeldung erforderlich."
 
-#: app/__init__.py:120
+#: app/__init__.py:124
 msgid "La requête envoyée n'a pas pu être traitée."
 msgstr "Die Anfrage konnte nicht verarbeitet werden."
 
-#: app/__init__.py:120 app/admin/routes.py:115
+#: app/__init__.py:124 app/admin/routes.py:115
 msgid "Requête invalide"
 msgstr "Ungültige Anfrage"
 
-#: app/__init__.py:121
+#: app/__init__.py:125
 msgid "Accès refusé"
 msgstr "Zugriff verweigert"
 
-#: app/__init__.py:121
+#: app/__init__.py:125
 msgid "Vous n'avez pas l'autorisation d'accéder à cette page."
 msgstr "Du hast keine Berechtigung für diese Seite."
 
-#: app/__init__.py:122
+#: app/__init__.py:126
 msgid "Page introuvable"
 msgstr "Seite nicht gefunden"
 
-#: app/__init__.py:122
+#: app/__init__.py:126
 msgid "La page demandée n'existe pas ou a été déplacée."
 msgstr "Die angeforderte Seite existiert nicht oder wurde verschoben."
 
-#: app/__init__.py:123
+#: app/__init__.py:127
 msgid "Fichier trop volumineux"
 msgstr "Datei zu groß"
 
-#: app/__init__.py:123
+#: app/__init__.py:127
 msgid "Le fichier envoyé dépasse la taille autorisée."
 msgstr "Die hochgeladene Datei überschreitet die zulässige Größe."
 
-#: app/__init__.py:124
+#: app/__init__.py:128
 msgid "Trop de tentatives"
 msgstr "Zu viele Versuche"
 
-#: app/__init__.py:124
+#: app/__init__.py:128
 msgid ""
 "Vous avez effectué trop de demandes. Patientez quelques minutes puis "
 "réessayez."
@@ -70,11 +70,11 @@ msgstr ""
 "Du hast zu viele Anfragen gestellt. Warte ein paar Minuten und versuche "
 "es erneut."
 
-#: app/__init__.py:125
+#: app/__init__.py:129
 msgid "Erreur interne"
 msgstr "Interner Fehler"
 
-#: app/__init__.py:125
+#: app/__init__.py:129
 msgid "Une erreur inattendue s'est produite. Réessayez plus tard."
 msgstr "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es später erneut."
 
@@ -86,7 +86,7 @@ msgstr "Registrierungen erlauben"
 msgid "Toutes les fonctions gratuites"
 msgstr "Alle Funktionen kostenlos"
 
-#: app/admin/forms.py:9 app/auth/forms.py:62 app/templates/admin/users.html:60
+#: app/admin/forms.py:9 app/auth/forms.py:62 app/templates/admin/users.html:61
 #: app/trips/forms.py:67 app/trips/forms.py:105 app/trips/forms.py:111
 msgid "Enregistrer"
 msgstr "Speichern"
@@ -178,7 +178,7 @@ msgstr "Du erhältst keine E-Mails mehr zu Tickets."
 
 #: app/api/routes.py:126 app/api/routes.py:138
 #: app/templates/admin/user_trips.html:10
-#: app/templates/admin/user_trips.html:69 app/templates/admin/users.html:118
+#: app/templates/admin/user_trips.html:70 app/templates/admin/users.html:120
 #: app/templates/share/profile.html:39 app/templates/share/trips.html:52
 #: app/templates/trips/_stats_parts.html:65
 #: app/templates/trips/_stats_parts.html:195 app/templates/trips/list.html:137
@@ -269,7 +269,7 @@ msgstr ""
 "Diese Adresse wird für den E-Mail-Import eines Kontos verwendet: Sie kann"
 " nicht zur Registrierung genutzt werden."
 
-#: app/auth/forms.py:56 app/templates/admin/users.html:15
+#: app/auth/forms.py:56 app/templates/admin/users.html:16
 msgid "Langue"
 msgstr "Sprache"
 
@@ -338,12 +338,12 @@ msgstr "Registrierungslink erhalten"
 msgid "Envoyer le lien de confirmation"
 msgstr "Bestätigungslink senden"
 
-#: app/auth/forms.py:151 app/templates/admin/users.html:48
-#: app/templates/admin/users.html:50
+#: app/auth/forms.py:151 app/templates/admin/users.html:49
+#: app/templates/admin/users.html:51
 msgid "Nom du profil public"
 msgstr "Name des öffentlichen Profils"
 
-#: app/auth/forms.py:155 app/templates/admin/users.html:54
+#: app/auth/forms.py:155 app/templates/admin/users.html:55
 msgid ""
 "De 3 à 30 caractères : lettres sans accents, chiffres, tirets et "
 "soulignés, en commençant par une lettre ou un chiffre."
@@ -662,7 +662,7 @@ msgstr "Reisen konnten nicht geladen werden. Bitte erneut versuchen."
 msgid "Réessayer"
 msgstr "Erneut versuchen"
 
-#: app/i18n.py:108 app/templates/admin/user_trips.html:90
+#: app/i18n.py:108 app/templates/admin/user_trips.html:91
 #: app/templates/share/profile.html:13 app/templates/trips/calendar.html:69
 #: app/templates/trips/list.html:179 app/templates/trips/stats.html:45
 msgid "Aucun voyage pour l'instant"
@@ -692,7 +692,7 @@ msgstr "Filter zurücksetzen"
 msgid "Ajouter un voyage"
 msgstr "Reise hinzufügen"
 
-#: app/i18n.py:114 app/templates/admin/users.html:40
+#: app/i18n.py:114 app/templates/admin/users.html:41
 #: app/templates/trips/detail.html:32 app/templates/trips/list.html:147
 msgid "Modifier"
 msgstr "Bearbeiten"
@@ -727,7 +727,7 @@ msgstr "Abfahrt"
 msgid "Retour"
 msgstr "Rückfahrt"
 
-#: app/i18n.py:121 app/templates/admin/user_trips.html:50
+#: app/i18n.py:121 app/templates/admin/user_trips.html:51
 #: app/templates/share/trip.html:29 app/templates/share/trips.html:38
 #: app/templates/trips/_stats_parts.html:244 app/templates/trips/detail.html:56
 #: app/templates/trips/list.html:118
@@ -735,14 +735,14 @@ msgstr "Rückfahrt"
 msgid "Distance"
 msgstr "Entfernung"
 
-#: app/i18n.py:122 app/templates/admin/user_trips.html:29
+#: app/i18n.py:122 app/templates/admin/user_trips.html:30
 #: app/templates/map.html:135 app/templates/share/trips.html:17
 #: app/templates/transfer/preview.html:59 app/templates/trips/list.html:61
 #: app/trips/forms.py:58
 msgid "Aller-retour"
 msgstr "Hin- und Rückfahrt"
 
-#: app/i18n.py:123 app/templates/admin/user_trips.html:29
+#: app/i18n.py:123 app/templates/admin/user_trips.html:30
 #: app/templates/map.html:135 app/templates/share/trips.html:17
 #: app/templates/trips/list.html:61 app/templates/trips/stats.html:31
 msgid "Aller simple"
@@ -1948,7 +1948,7 @@ msgstr "Kostenlos starten"
 msgid "J'ai déjà un compte"
 msgstr "Ich habe bereits ein Konto"
 
-#: app/templates/admin/_nav.html:3 app/templates/admin/user_trips.html:15
+#: app/templates/admin/_nav.html:3 app/templates/admin/user_trips.html:16
 #: app/templates/admin/users.html:5
 msgid "Utilisateurs"
 msgstr "Benutzer"
@@ -2429,34 +2429,38 @@ msgstr "Keine Tickets."
 msgid "Inscription"
 msgstr "Registriert"
 
-#: app/templates/admin/user_trips.html:33 app/templates/trips/detail.html:92
+#: app/templates/admin/user_trips.html:12 app/templates/admin/users.html:15
+msgid "Dernière connexion"
+msgstr "Letzte Anmeldung"
+
+#: app/templates/admin/user_trips.html:34 app/templates/trips/detail.html:92
 #: app/templates/trips/list.html:64 app/trips/forms.py:14
 msgid "Notes"
 msgstr "Notizen"
 
-#: app/templates/admin/user_trips.html:44
+#: app/templates/admin/user_trips.html:45
 #, python-format
 msgid "Voyages de %(email)s"
 msgstr "Reisen von %(email)s"
 
-#: app/templates/admin/user_trips.html:47
+#: app/templates/admin/user_trips.html:48
 #: app/templates/billing/invoices.html:16 app/templates/share/trips.html:35
 #: app/templates/transfer/preview.html:43 app/templates/trips/list.html:115
 msgid "Date"
 msgstr "Datum"
 
-#: app/templates/admin/user_trips.html:48 app/templates/trips/form.html:20
+#: app/templates/admin/user_trips.html:49 app/templates/trips/form.html:20
 #: app/templates/trips/list.html:116
 msgid "Itinéraire"
 msgstr "Route"
 
-#: app/templates/admin/user_trips.html:49 app/templates/share/trip.html:22
+#: app/templates/admin/user_trips.html:50 app/templates/share/trip.html:22
 #: app/templates/share/trips.html:37 app/templates/transfer/preview.html:45
 #: app/templates/trips/detail.html:40 app/templates/trips/list.html:117
 msgid "Mode"
 msgstr "Verkehrsmittel"
 
-#: app/templates/admin/user_trips.html:51
+#: app/templates/admin/user_trips.html:52
 msgid "Ajouté le"
 msgstr "Hinzugefügt am"
 
@@ -2468,97 +2472,97 @@ msgstr "Benutzerliste"
 msgid "Profil public"
 msgstr "Öffentliches Profil"
 
-#: app/templates/admin/users.html:17 app/templates/billing/invoices.html:20
+#: app/templates/admin/users.html:18 app/templates/billing/invoices.html:20
 #: app/templates/trips/list.html:119
 msgid "Actions"
 msgstr "Aktionen"
 
-#: app/templates/admin/users.html:25
+#: app/templates/admin/users.html:26
 msgid "Voir les voyages"
 msgstr "Reisen ansehen"
 
-#: app/templates/admin/users.html:26
+#: app/templates/admin/users.html:27
 msgid "Admin"
 msgstr "Admin"
 
-#: app/templates/admin/users.html:27
+#: app/templates/admin/users.html:28
 msgid "Bloqué"
 msgstr "Gesperrt"
 
-#: app/templates/admin/users.html:28
+#: app/templates/admin/users.html:29
 #, python-format
 msgid "Abonné jusqu'au %(date)s"
 msgstr "Abonniert bis %(date)s"
 
-#: app/templates/admin/users.html:29
+#: app/templates/admin/users.html:30
 msgid "Premium offert"
 msgstr "Premium geschenkt"
 
-#: app/templates/admin/users.html:34 app/templates/admin/users.html:35
+#: app/templates/admin/users.html:35 app/templates/admin/users.html:36
 msgid "Profil masqué : compte bloqué"
 msgstr "Profil ausgeblendet: Konto gesperrt"
 
-#: app/templates/admin/users.html:39
+#: app/templates/admin/users.html:40
 #, python-format
 msgid "Modifier le nom du profil public de %(email)s"
 msgstr "Namen des öffentlichen Profils von %(email)s bearbeiten"
 
-#: app/templates/admin/users.html:55
+#: app/templates/admin/users.html:56
 msgid "Laissez vide pour désactiver le profil public."
 msgstr "Leer lassen, um das öffentliche Profil zu deaktivieren."
 
-#: app/templates/admin/users.html:68
+#: app/templates/admin/users.html:70
 #, python-format
 msgid "%(num)s trajet de %(email)s"
 msgid_plural "%(num)s trajets de %(email)s"
 msgstr[0] "%(num)s Strecke von %(email)s"
 msgstr[1] "%(num)s Strecken von %(email)s"
 
-#: app/templates/admin/users.html:72
+#: app/templates/admin/users.html:74
 #, python-format
 msgid "Retirer le Premium offert à %(email)s"
 msgstr "Geschenktes Premium von %(email)s entfernen"
 
-#: app/templates/admin/users.html:73
+#: app/templates/admin/users.html:75
 #, python-format
 msgid "Offrir le Premium à %(email)s"
 msgstr "Premium an %(email)s verschenken"
 
-#: app/templates/admin/users.html:75
+#: app/templates/admin/users.html:77
 msgid "Retirer le Premium offert"
 msgstr "Geschenktes Premium entfernen"
 
-#: app/templates/admin/users.html:75
+#: app/templates/admin/users.html:77
 msgid "Offrir le Premium"
 msgstr "Premium verschenken"
 
-#: app/templates/admin/users.html:83
+#: app/templates/admin/users.html:85
 msgid "Débloquer"
 msgstr "Entsperren"
 
-#: app/templates/admin/users.html:84
+#: app/templates/admin/users.html:86
 #, python-format
 msgid "Débloquer le compte %(email)s"
 msgstr "Konto %(email)s entsperren"
 
-#: app/templates/admin/users.html:89
+#: app/templates/admin/users.html:91
 #, python-format
 msgid "Bloquer le compte %(email)s"
 msgstr "Konto %(email)s sperren"
 
-#: app/templates/admin/users.html:89 app/templates/admin/users.html:109
+#: app/templates/admin/users.html:91 app/templates/admin/users.html:111
 msgid "Bloquer"
 msgstr "Sperren"
 
-#: app/templates/admin/users.html:97
+#: app/templates/admin/users.html:99
 msgid "Bloquer ce compte ?"
 msgstr "Dieses Konto sperren?"
 
-#: app/templates/admin/users.html:100
+#: app/templates/admin/users.html:102
 msgid "Les sessions ouvertes sont fermées et la connexion est refusée."
 msgstr "Offene Sitzungen werden beendet und die Anmeldung wird verweigert."
 
-#: app/templates/admin/users.html:101
+#: app/templates/admin/users.html:103
 msgid ""
 "Le profil public, les liens de partage et le calendrier deviennent "
 "inaccessibles."
@@ -2566,21 +2570,21 @@ msgstr ""
 "Das öffentliche Profil, die Freigabelinks und der Kalender sind nicht "
 "mehr erreichbar."
 
-#: app/templates/admin/users.html:102
+#: app/templates/admin/users.html:104
 msgid "Les e-mails transférés ne sont plus importés."
 msgstr "Weitergeleitete E-Mails werden nicht mehr importiert."
 
-#: app/templates/admin/users.html:104
+#: app/templates/admin/users.html:106
 msgid ""
 "Aucune donnée n'est supprimée : le compte peut être débloqué à tout "
 "moment."
 msgstr "Es werden keine Daten gelöscht: Das Konto kann jederzeit entsperrt werden."
 
-#: app/templates/admin/users.html:117
+#: app/templates/admin/users.html:119
 msgid "Supprimer ce compte ?"
 msgstr "Dieses Konto löschen?"
 
-#: app/templates/admin/users.html:119
+#: app/templates/admin/users.html:121
 #, python-format
 msgid "Supprimer le compte %(email)s"
 msgstr "Konto %(email)s löschen"
@@ -3082,7 +3086,7 @@ msgstr "Helles oder dunkles Design umschalten"
 msgid "Ouvrir le menu"
 msgstr "Menü öffnen"
 
-#: app/templates/admin/users.html:16 app/templates/base.html:125
+#: app/templates/admin/users.html:17 app/templates/base.html:125
 #: app/templates/map.html:51 app/templates/map.html:146
 #: app/templates/share/profile.html:21
 #: app/templates/trips/_stats_parts.html:139
@@ -3123,7 +3127,7 @@ msgstr "Meine Reisen teilen"
 msgid "Importer / exporter"
 msgstr "Import / Export"
 
-#: app/templates/admin/settings.html:20 app/templates/admin/users.html:28
+#: app/templates/admin/settings.html:20 app/templates/admin/users.html:29
 #: app/templates/base.html:178 app/templates/billing/index.html:2
 #: app/templates/billing/index.html:6 app/templates/billing/index.html:32
 #: app/templates/billing/invoices.html:7 app/templates/partials/footer.html:10
@@ -3167,8 +3171,8 @@ msgstr "Diese Reise löschen?"
 msgid "Cette action est définitive."
 msgstr "Diese Aktion kann nicht rückgängig gemacht werden."
 
-#: app/templates/admin/settings.html:48 app/templates/admin/users.html:59
-#: app/templates/admin/users.html:107 app/templates/base.html:244
+#: app/templates/admin/settings.html:48 app/templates/admin/users.html:60
+#: app/templates/admin/users.html:109 app/templates/base.html:244
 #: app/templates/transfer/preview.html:73 app/templates/trips/form.html:157
 #: app/templates/trips/journey.html:29
 msgid "Annuler"
@@ -3539,7 +3543,7 @@ msgstr "Hosting"
 msgid "Téléphone : %(phone)s"
 msgstr "Telefon: %(phone)s"
 
-#: app/templates/legal/notice.html:21 app/templates/legal/privacy.html:75
+#: app/templates/legal/notice.html:21 app/templates/legal/privacy.html:78
 #, python-format
 msgid "Le site et ses données sont hébergés à %(location)s."
 msgstr "Die Website und ihre Daten werden in %(location)s gehostet."
@@ -3610,7 +3614,7 @@ msgstr ""
 "Verfügbarkeit des Dienstes, kann sie aber nicht garantieren; lade "
 "regelmäßig deine Sicherung herunter."
 
-#: app/templates/legal/notice.html:48 app/templates/legal/privacy.html:127
+#: app/templates/legal/notice.html:48 app/templates/legal/privacy.html:130
 #, python-format
 msgid "Dernière mise à jour : %(date)s"
 msgstr "Zuletzt aktualisiert: %(date)s"
@@ -3680,13 +3684,25 @@ msgstr ""
 "Dein Konto erstellen und schützen, dir Registrierungs- und "
 "Zurücksetzungslinks senden, deine Tage unterwegs berechnen"
 
-#: app/templates/legal/privacy.html:23 app/templates/legal/privacy.html:26
-#: app/templates/legal/privacy.html:29 app/templates/legal/privacy.html:32
-#: app/templates/legal/privacy.html:36
+#: app/templates/legal/privacy.html:23 app/templates/legal/privacy.html:29
+#: app/templates/legal/privacy.html:32 app/templates/legal/privacy.html:35
+#: app/templates/legal/privacy.html:39
 msgid "Exécution du service que vous demandez"
 msgstr "Erbringung des von dir angeforderten Dienstes"
 
 #: app/templates/legal/privacy.html:24
+msgid "Date de votre dernière connexion"
+msgstr "Datum deiner letzten Anmeldung"
+
+#: app/templates/legal/privacy.html:25
+msgid "Repérer les comptes inactifs et aider au support"
+msgstr "Inaktive Konten erkennen und beim Support helfen"
+
+#: app/templates/legal/privacy.html:26
+msgid "Intérêt légitime (gestion des comptes)"
+msgstr "Berechtigtes Interesse (Kontoverwaltung)"
+
+#: app/templates/legal/privacy.html:27
 msgid ""
 "Trajets (lieux, dates, modes de transport), voyages, notes, étiquettes, "
 "photos"
@@ -3694,11 +3710,11 @@ msgstr ""
 "Strecken (Orte, Daten, Verkehrsmittel), Reisen, Notizen, Schlagwörter, "
 "Fotos"
 
-#: app/templates/legal/privacy.html:25
+#: app/templates/legal/privacy.html:28
 msgid "Afficher votre carte, vos statistiques et votre bilan annuel"
 msgstr "Deine Karte, Statistiken und deinen Jahresrückblick anzeigen"
 
-#: app/templates/legal/privacy.html:27
+#: app/templates/legal/privacy.html:30
 msgid ""
 "Liens de partage et adresse d'abonnement agenda (jetons secrets), date de"
 " dernière consultation d'un lien"
@@ -3706,7 +3722,7 @@ msgstr ""
 "Freigabelinks und Kalender-Abo-Adresse (geheime Token), Datum des letzten"
 " Aufrufs eines Links"
 
-#: app/templates/legal/privacy.html:28
+#: app/templates/legal/privacy.html:31
 msgid ""
 "Partager vos voyages avec les personnes de votre choix, ajouter vos "
 "voyages à votre agenda"
@@ -3714,17 +3730,17 @@ msgstr ""
 "Deine Reisen mit Personen deiner Wahl teilen, deine Reisen in deinen "
 "Kalender eintragen"
 
-#: app/templates/legal/privacy.html:30
+#: app/templates/legal/privacy.html:33
 msgid "Nom du profil public, si vous en choisissez un"
 msgstr "Name des öffentlichen Profils, falls Sie einen wählen"
 
-#: app/templates/legal/privacy.html:31
+#: app/templates/legal/privacy.html:34
 msgid "Publier le résumé de vos voyages passés à l'adresse de votre choix"
 msgstr ""
 "Die Zusammenfassung Ihrer vergangenen Reisen unter der Adresse Ihrer Wahl"
 " veröffentlichen"
 
-#: app/templates/legal/privacy.html:34
+#: app/templates/legal/privacy.html:37
 msgid ""
 "E-mails de confirmation que vous transférez à l'adresse d'import (avec "
 "leurs pièces jointes, dont les cartes d'embarquement Wallet), adresses "
@@ -3736,7 +3752,7 @@ msgstr ""
 "Sie bestätigen, Protokoll der empfangenen E-Mails (Absender, Betreff, "
 "Ergebnis)"
 
-#: app/templates/legal/privacy.html:35
+#: app/templates/legal/privacy.html:38
 msgid ""
 "Ajouter les trajets de vos réservations à votre compte, ne traiter chaque"
 " e-mail qu'une fois, et transmettre à l'équipe ceux qui n'ont pas pu être"
@@ -3745,7 +3761,7 @@ msgstr ""
 "Die Strecken Ihrer Buchungen Ihrem Konto hinzufügen, jede E-Mail nur "
 "einmal verarbeiten und nicht lesbare an das Team weiterleiten"
 
-#: app/templates/legal/privacy.html:39
+#: app/templates/legal/privacy.html:42
 msgid ""
 "Abonnement Premium : identifiant client Stripe, formule, statut et date "
 "de fin de l'abonnement"
@@ -3753,27 +3769,27 @@ msgstr ""
 "Premium-Abonnement: Stripe-Kundenkennung, Tarif, Status und Enddatum des "
 "Abonnements"
 
-#: app/templates/legal/privacy.html:40
+#: app/templates/legal/privacy.html:43
 msgid "Gérer votre abonnement, vos accès Premium et vos factures"
 msgstr "Ihr Abonnement, Ihren Premium-Zugang und Ihre Rechnungen verwalten"
 
-#: app/templates/legal/privacy.html:41
+#: app/templates/legal/privacy.html:44
 msgid "Exécution du contrat ; obligation légale de conserver les factures"
 msgstr "Vertragserfüllung; gesetzliche Pflicht zur Aufbewahrung von Rechnungen"
 
-#: app/templates/legal/privacy.html:43
+#: app/templates/legal/privacy.html:46
 msgid "Journaux du serveur web : adresse IP, date, page demandée, navigateur"
 msgstr "Webserver-Protokolle: IP-Adresse, Datum, aufgerufene Seite, Browser"
 
-#: app/templates/legal/privacy.html:44
+#: app/templates/legal/privacy.html:47
 msgid "Sécurité du service, détection des abus et des pannes"
 msgstr "Sicherheit des Dienstes, Erkennung von Missbrauch und Störungen"
 
-#: app/templates/legal/privacy.html:45
+#: app/templates/legal/privacy.html:48
 msgid "Intérêt légitime (sécurité)"
 msgstr "Berechtigtes Interesse (Sicherheit)"
 
-#: app/templates/legal/privacy.html:46
+#: app/templates/legal/privacy.html:49
 msgid ""
 "Mesure d'audience (Matomo) : pages vues, page d'origine, navigateur, "
 "système, taille d'écran, adresse IP tronquée, pays approximatif"
@@ -3781,7 +3797,7 @@ msgstr ""
 "Reichweitenmessung (Matomo): aufgerufene Seiten, Herkunftsseite, Browser,"
 " Betriebssystem, Bildschirmgröße, gekürzte IP-Adresse, ungefähres Land"
 
-#: app/templates/legal/privacy.html:47
+#: app/templates/legal/privacy.html:50
 msgid ""
 "Compter les visites et savoir quelles pages sont utiles, pour améliorer "
 "le site"
@@ -3789,11 +3805,11 @@ msgstr ""
 "Besuche zählen und herausfinden, welche Seiten nützlich sind, um die "
 "Website zu verbessern"
 
-#: app/templates/legal/privacy.html:48
+#: app/templates/legal/privacy.html:51
 msgid "Intérêt légitime (statistiques anonymes, dispensées de consentement)"
 msgstr "Berechtigtes Interesse (anonyme Statistiken, von der Einwilligung befreit)"
 
-#: app/templates/legal/privacy.html:52
+#: app/templates/legal/privacy.html:55
 msgid ""
 "Les photos sont ré-enregistrées à l'envoi : le fichier conservé ne "
 "contient plus aucune métadonnée. L'appareil, les réglages, la date et la "
@@ -3809,7 +3825,7 @@ msgstr ""
 "Freigabelinks; bevorstehende Reisen nur, wenn Sie das für diesen Link "
 "gewählt haben."
 
-#: app/templates/legal/privacy.html:53
+#: app/templates/legal/privacy.html:56
 msgid ""
 "Le profil public ne montre que des totaux (voyages, distances par mode, "
 "pays, continents, badges) : ni trajets, ni dates, ni notes, ni photos, ni"
@@ -3820,7 +3836,7 @@ msgstr ""
 "Notizen, Fotos, keinen Wohnort, keine kommenden Reisen und keine E-Mail-"
 "Adresse."
 
-#: app/templates/legal/privacy.html:55
+#: app/templates/legal/privacy.html:58
 msgid ""
 "Import par e-mail : un e-mail n'est accepté que s'il vient de l'adresse "
 "de votre compte ou d'une adresse d'import confirmée, avec une signature "
@@ -3836,11 +3852,11 @@ msgstr ""
 "sie im Postfach und ihr vollständiger Inhalt wird dem Team in einem "
 "Support-Ticket für einen manuellen Import übermittelt."
 
-#: app/templates/legal/privacy.html:60
+#: app/templates/legal/privacy.html:63
 msgid "Qui a accès à vos données"
 msgstr "Wer Zugriff auf deine Daten hat"
 
-#: app/templates/legal/privacy.html:61
+#: app/templates/legal/privacy.html:64
 msgid ""
 "Seul l'éditeur, en tant qu'administrateur technique du serveur, peut y "
 "accéder. Elles ne sont ni vendues, ni louées, ni cédées. Certains "
@@ -3850,7 +3866,7 @@ msgstr ""
 " darauf. Sie werden weder verkauft noch vermietet noch weitergegeben. "
 "Einige Drittdienste sind jedoch am Betrieb der Website beteiligt:"
 
-#: app/templates/legal/privacy.html:63
+#: app/templates/legal/privacy.html:66
 msgid ""
 "Recherche de lieux : le texte que vous tapez est transmis par notre "
 "serveur au service Nominatim de la fondation OpenStreetMap. Votre adresse"
@@ -3860,7 +3876,7 @@ msgstr ""
 "Nominatim der OpenStreetMap Foundation übermittelt. Deine IP-Adresse wird"
 " nicht weitergegeben."
 
-#: app/templates/legal/privacy.html:64
+#: app/templates/legal/privacy.html:67
 msgid ""
 "Numéro de vol : quand vous saisissez un numéro de vol, notre serveur "
 "demande son itinéraire habituel au service adsbdb (adsbdb.com) pour "
@@ -3872,7 +3888,7 @@ msgstr ""
 "und Orte vorauszufüllen. Übermittelt wird nur die Flugnummer, ohne deine "
 "IP-Adresse und ohne dein Konto."
 
-#: app/templates/legal/privacy.html:65
+#: app/templates/legal/privacy.html:68
 #, python-format
 msgid ""
 "Fonds de carte : votre navigateur télécharge les tuiles de la carte "
@@ -3881,7 +3897,7 @@ msgstr ""
 "Kartengrundlage: Dein Browser lädt die Kartenkacheln von %(host)s, das "
 "dadurch deine IP-Adresse erhält."
 
-#: app/templates/legal/privacy.html:66
+#: app/templates/legal/privacy.html:69
 msgid ""
 "Mesure d'audience : votre navigateur envoie les pages consultées à "
 "l'outil Matomo de l'éditeur (stats.mousqueton.io), qui reçoit donc votre "
@@ -3897,7 +3913,7 @@ msgstr ""
 "maskiert. Diese Statistiken werden weder mit deinem Konto verknüpft noch "
 "an Dritte weitergegeben."
 
-#: app/templates/legal/privacy.html:67
+#: app/templates/legal/privacy.html:70
 msgid ""
 "Logos des compagnies et opérateurs : sur les pages de statistiques des "
 "vols et des trains, votre navigateur télécharge ces logos depuis Logo.dev"
@@ -3909,7 +3925,7 @@ msgstr ""
 "(img.logo.dev), das dadurch Ihre IP-Adresse und die Namen der angezeigten"
 " Unternehmen erhält."
 
-#: app/templates/legal/privacy.html:68
+#: app/templates/legal/privacy.html:71
 msgid ""
 "Distances routières : les coordonnées de départ et d'arrivée des trajets "
 "en voiture ou en bus sont envoyées par notre serveur à un service de "
@@ -3918,7 +3934,7 @@ msgstr ""
 "Straßenentfernungen: Start- und Zielkoordinaten von Auto- und Busstrecken"
 " werden von unserem Server an einen Routenplaner (OSRM) gesendet."
 
-#: app/templates/legal/privacy.html:69
+#: app/templates/legal/privacy.html:72
 msgid ""
 "Paiement : si vous souscrivez Premium, le paiement se fait sur la page de"
 " Stripe (Stripe Payments Europe, Irlande), qui reçoit votre adresse "
@@ -3932,7 +3948,7 @@ msgstr ""
 "verarbeitet diese Daten gemäß seiner eigenen Datenschutzerklärung "
 "(stripe.com/privacy)."
 
-#: app/templates/legal/privacy.html:70
+#: app/templates/legal/privacy.html:73
 msgid ""
 "Agenda : si vous activez l'abonnement, votre service d'agenda récupère "
 "vos dates et lieux de voyage (sans les notes) à l'adresse secrète que "
@@ -3942,7 +3958,7 @@ msgstr ""
 "Reisedaten und -orte (ohne Notizen) über die geheime Adresse ab, die du "
 "ihm gibst."
 
-#: app/templates/legal/privacy.html:71
+#: app/templates/legal/privacy.html:74
 msgid ""
 "Liens de partage : toute personne qui possède un de vos liens voit les "
 "voyages qu'il montre. Vous pouvez révoquer un lien à tout moment."
@@ -3950,7 +3966,7 @@ msgstr ""
 "Freigabelinks: Wer einen deiner Links hat, sieht die Reisen, die er "
 "zeigt. Du kannst einen Link jederzeit widerrufen."
 
-#: app/templates/legal/privacy.html:72
+#: app/templates/legal/privacy.html:75
 msgid ""
 "Profil public : si vous choisissez un nom de profil, toute personne qui "
 "connaît son adresse voit le résumé de vos voyages passés. Il n'est pas "
@@ -3962,7 +3978,7 @@ msgstr ""
 "nicht von Suchmaschinen indexiert, und wenn Sie den Namen leeren, wird es"
 " sofort deaktiviert."
 
-#: app/templates/legal/privacy.html:74
+#: app/templates/legal/privacy.html:77
 msgid ""
 "Les bibliothèques et polices de caractères du site sont servies par notre"
 " serveur : aucun CDN ni Google Fonts ne reçoit votre adresse IP."
@@ -3970,15 +3986,15 @@ msgstr ""
 "Die Bibliotheken und Schriftarten der Website werden von unserem Server "
 "ausgeliefert: Kein CDN und kein Google Fonts erhält Ihre IP-Adresse."
 
-#: app/templates/legal/privacy.html:75
+#: app/templates/legal/privacy.html:78
 msgid "Les e-mails sont envoyés directement par notre serveur."
 msgstr "E-Mails werden direkt von unserem Server versendet."
 
-#: app/templates/legal/privacy.html:79
+#: app/templates/legal/privacy.html:82
 msgid "Durées de conservation"
 msgstr "Speicherdauer"
 
-#: app/templates/legal/privacy.html:81
+#: app/templates/legal/privacy.html:84
 msgid ""
 "Compte et contenus : tant que votre compte existe. Supprimer votre compte"
 " efface immédiatement vos données et vos photos du site."
@@ -3986,7 +4002,7 @@ msgstr ""
 "Konto und Inhalte: solange dein Konto besteht. Wenn du dein Konto "
 "löschst, werden deine Daten und Fotos sofort von der Website entfernt."
 
-#: app/templates/legal/privacy.html:82
+#: app/templates/legal/privacy.html:85
 #, python-format
 msgid ""
 "Sauvegardes : des copies de sécurité sont faites chaque nuit et "
@@ -3997,7 +4013,7 @@ msgstr ""
 "%(days)s Tage aufbewahrt; deine Daten verschwinden daraus also spätestens"
 " %(days)s Tage nach dem Löschen."
 
-#: app/templates/legal/privacy.html:83
+#: app/templates/legal/privacy.html:86
 #, python-format
 msgid ""
 "Import par e-mail : un e-mail importé est supprimé de la boîte aussitôt ;"
@@ -4012,7 +4028,7 @@ msgstr ""
 "mit ihrem Ticket bis zur Bearbeitung aufbewahrt. Wenn Sie Ihr Konto "
 "löschen, werden auch diese Protokolle und Tickets gelöscht."
 
-#: app/templates/legal/privacy.html:84
+#: app/templates/legal/privacy.html:87
 msgid ""
 "Abonnement : tant que votre compte existe. Supprimer votre compte "
 "supprime aussi votre client Stripe ; les factures sont toutefois "
@@ -4022,16 +4038,16 @@ msgstr ""
 "auch Ihr Stripe-Kundenkonto gelöscht; Rechnungen werden jedoch, wie "
 "gesetzlich vorgeschrieben, 10 Jahre aufbewahrt."
 
-#: app/templates/legal/privacy.html:85
+#: app/templates/legal/privacy.html:88
 #, python-format
 msgid "Journaux du serveur web : %(days)s jours."
 msgstr "Webserver-Protokolle: %(days)s Tage."
 
-#: app/templates/legal/privacy.html:86
+#: app/templates/legal/privacy.html:89
 msgid "Mesure d'audience : 25 mois au plus."
 msgstr "Reichweitenmessung: höchstens 25 Monate."
 
-#: app/templates/legal/privacy.html:87
+#: app/templates/legal/privacy.html:90
 #, python-format
 msgid ""
 "Cache des recherches de lieux (sans lien avec votre compte) : %(days)s "
@@ -4040,7 +4056,7 @@ msgstr ""
 "Zwischenspeicher der Ortssuche (nicht mit deinem Konto verknüpft): "
 "%(days)s Tage."
 
-#: app/templates/legal/privacy.html:88
+#: app/templates/legal/privacy.html:91
 #, python-format
 msgid ""
 "Liens envoyés par e-mail : %(signup)s minutes pour l'inscription, "
@@ -4049,11 +4065,11 @@ msgstr ""
 "Per E-Mail gesendete Links: %(signup)s Minuten für die Registrierung, "
 "%(reset)s Minuten für das Zurücksetzen des Passworts."
 
-#: app/templates/legal/privacy.html:93
+#: app/templates/legal/privacy.html:96
 msgid "Cookies et stockage local"
 msgstr "Cookies und lokaler Speicher"
 
-#: app/templates/legal/privacy.html:94
+#: app/templates/legal/privacy.html:97
 msgid ""
 "Le site n'utilise aucun cookie publicitaire. Les éléments déposés sont "
 "nécessaires à son fonctionnement, mémorisent vos choix ou servent à une "
@@ -4066,11 +4082,11 @@ msgstr ""
 "gemäß den Ausnahmebedingungen der CNIL; sie erfordern daher keine "
 "Einwilligung:"
 
-#: app/templates/legal/privacy.html:96
+#: app/templates/legal/privacy.html:99
 msgid "maintient votre connexion et protège les formulaires (cookie de session)."
 msgstr "hält dich angemeldet und schützt Formulare (Sitzungscookie)."
 
-#: app/templates/legal/privacy.html:97
+#: app/templates/legal/privacy.html:100
 msgid ""
 "uniquement si vous cochez « Rester connecté » : vous reconnecte "
 "automatiquement (365 jours)."
@@ -4078,11 +4094,11 @@ msgstr ""
 "nur wenn du „Angemeldet bleiben“ ankreuzt: meldet dich automatisch wieder"
 " an (365 Tage)."
 
-#: app/templates/legal/privacy.html:98
+#: app/templates/legal/privacy.html:101
 msgid "mémorise la langue choisie (1 an)."
 msgstr "merkt sich die gewählte Sprache (1 Jahr)."
 
-#: app/templates/legal/privacy.html:99
+#: app/templates/legal/privacy.html:102
 msgid ""
 "mesure d'audience Matomo : distinguent les visites sans vous identifier "
 "(13 mois et 30 minutes)."
@@ -4090,7 +4106,7 @@ msgstr ""
 "Matomo-Reichweitenmessung: unterscheidet Besuche, ohne dich zu "
 "identifizieren (13 Monate bzw. 30 Minuten)."
 
-#: app/templates/legal/privacy.html:100
+#: app/templates/legal/privacy.html:103
 msgid ""
 "Stockage local du navigateur : thème clair ou sombre, couches de carte "
 "affichées, brouillon d'un trajet en cours de saisie. Ces données ne "
@@ -4100,7 +4116,7 @@ msgstr ""
 "Kartenebenen, Entwurf einer gerade eingegebenen Strecke. Diese Daten "
 "verlassen dein Gerät nicht."
 
-#: app/templates/legal/privacy.html:102
+#: app/templates/legal/privacy.html:105
 msgid ""
 "Vous pouvez refuser la mesure d'audience : le site cessera alors de vous "
 "compter sur ce navigateur (un cookie mémorise ce choix)."
@@ -4108,27 +4124,27 @@ msgstr ""
 "Du kannst der Reichweitenmessung widersprechen: Die Website zählt dich "
 "dann in diesem Browser nicht mehr (ein Cookie merkt sich diese Wahl)."
 
-#: app/templates/legal/privacy.html:104
+#: app/templates/legal/privacy.html:107
 msgid "Accepter à nouveau d'être compté"
 msgstr "Wieder gezählt werden"
 
-#: app/templates/legal/privacy.html:104 app/templates/legal/privacy.html:106
+#: app/templates/legal/privacy.html:107 app/templates/legal/privacy.html:109
 msgid "Ne plus être compté"
 msgstr "Nicht mehr gezählt werden"
 
-#: app/templates/legal/privacy.html:105
+#: app/templates/legal/privacy.html:108
 msgid "Vous n'êtes plus compté dans les statistiques."
 msgstr "Du wirst nicht mehr in den Statistiken gezählt."
 
-#: app/templates/legal/privacy.html:105
+#: app/templates/legal/privacy.html:108
 msgid "Vous êtes compté dans les statistiques anonymes."
 msgstr "Du wirst in den anonymen Statistiken gezählt."
 
-#: app/templates/legal/privacy.html:111
+#: app/templates/legal/privacy.html:114
 msgid "Sécurité"
 msgstr "Sicherheit"
 
-#: app/templates/legal/privacy.html:112
+#: app/templates/legal/privacy.html:115
 msgid ""
 "Connexion chiffrée (HTTPS), mots de passe hachés, limitation des "
 "tentatives de connexion, déconnexion des autres sessions au changement de"
@@ -4138,11 +4154,11 @@ msgstr ""
 "Anmeldeversuche, Abmeldung anderer Sitzungen bei Passwortänderung, "
 "tägliche Sicherungen."
 
-#: app/templates/legal/privacy.html:116
+#: app/templates/legal/privacy.html:119
 msgid "Vos droits"
 msgstr "Deine Rechte"
 
-#: app/templates/legal/privacy.html:117
+#: app/templates/legal/privacy.html:120
 msgid ""
 "Vous disposez des droits d'accès, de rectification, d'effacement, de "
 "limitation, d'opposition et de portabilité de vos données. La plupart "
@@ -4152,7 +4168,7 @@ msgstr ""
 "Widerspruch und Datenübertragbarkeit. Die meisten Rechte kannst du direkt"
 " in der Anwendung ausüben:"
 
-#: app/templates/legal/privacy.html:119
+#: app/templates/legal/privacy.html:122
 msgid ""
 "Accès et portabilité : page Importer / exporter (CSV, GeoJSON, GPX) ou "
 "sauvegarde complète avec vos photos (.zip)."
@@ -4160,7 +4176,7 @@ msgstr ""
 "Auskunft und Übertragbarkeit: Seite Import / Export (CSV, GeoJSON, GPX) "
 "oder vollständige Sicherung mit deinen Fotos (.zip)."
 
-#: app/templates/legal/privacy.html:120
+#: app/templates/legal/privacy.html:123
 msgid ""
 "Rectification : modifiez vos trajets, voyages et préférences à tout "
 "moment."
@@ -4168,11 +4184,11 @@ msgstr ""
 "Berichtigung: Bearbeite deine Strecken, Reisen und Einstellungen "
 "jederzeit."
 
-#: app/templates/legal/privacy.html:121
+#: app/templates/legal/privacy.html:124
 msgid "Effacement : Préférences, puis « Supprimer mon compte »."
 msgstr "Löschung: Einstellungen, dann „Mein Konto löschen“."
 
-#: app/templates/legal/privacy.html:123
+#: app/templates/legal/privacy.html:126
 msgid ""
 "Pour toute autre demande, écrivez à l'adresse de contact ci-dessus. Vous "
 "pouvez aussi adresser une réclamation à la CNIL :"

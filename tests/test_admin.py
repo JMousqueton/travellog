@@ -318,3 +318,40 @@ def test_user_trips_requires_admin(auth_client, db, other_user):
 def test_user_trips_unknown_user_404(client, db):
     admin_client(client, db)
     assert client.get("/admin/users/9999").status_code == 404
+
+
+def test_last_login_recorded_and_shown_to_admin(client, db, user):
+    from app.i18n import format_moment
+
+    assert user.last_login_at is None
+    admin = admin_client(client, db)
+    db.session.refresh(admin)
+    assert admin.last_login_at is not None
+    text = client.get("/admin/").text
+    assert "Dernière connexion" in text
+    with client.application.test_request_context():
+        assert format_moment(admin.last_login_at) in text
+    db.session.refresh(user)
+    assert user.last_login_at is None  # un autre compte n'est pas touché
+
+
+def test_last_login_not_recorded_on_failed_login(client, db, user):
+    client.post("/auth/login", data={"email": "alice@example.com", "password": "mauvais"})
+    db.session.refresh(user)
+    assert user.last_login_at is None
+
+
+def test_last_login_updated_by_remember_cookie(client, db, user):
+    from datetime import datetime, timezone
+
+    client.post("/auth/login", data={"email": "alice@example.com", "password": "password123", "remember": "y"})
+    old = datetime(2025, 1, 1, tzinfo=timezone.utc)
+    user.last_login_at = old
+    db.session.commit()
+    client.get("/trips")
+    db.session.refresh(user)
+    assert user.last_login_at == old  # même session : pas une nouvelle connexion
+    client.delete_cookie("session")
+    assert client.get("/trips").status_code == 200
+    db.session.refresh(user)
+    assert user.last_login_at > old
