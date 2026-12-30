@@ -24,6 +24,9 @@
         {{ _("Vous consultez ces voyages en lecture seule.") }}
       </div>
     </div>
+    {% if not current_user.is_authenticated and registration_open() %}
+    {% with compact = True %}{% include "share/_signup.html" %}{% endwith %}
+    {% endif %}
     {% endif %}
 
     {% if map_years %}

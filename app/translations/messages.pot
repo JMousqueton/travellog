@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: travel VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 18:55+0000\n"
+"POT-Creation-Date: 2026-12-30 19:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -671,7 +671,7 @@ msgid_plural "Dans %(num)s jours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/i18n.py:105 app/templates/map.html:219
+#: app/i18n.py:105 app/templates/map.html:222
 msgid "Chargement…"
 msgstr ""
 
@@ -706,8 +706,8 @@ msgstr ""
 msgid "Réinitialiser les filtres"
 msgstr ""
 
-#: app/i18n.py:113 app/templates/base.html:162 app/templates/base.html:163
-#: app/templates/map.html:228 app/templates/trips/calendar.html:11
+#: app/i18n.py:113 app/templates/base.html:167 app/templates/base.html:168
+#: app/templates/map.html:231 app/templates/trips/calendar.html:11
 #: app/templates/trips/calendar.html:72 app/templates/trips/list.html:13
 #: app/templates/trips/list.html:182
 msgid "Ajouter un voyage"
@@ -718,7 +718,7 @@ msgstr ""
 msgid "Modifier"
 msgstr ""
 
-#: app/i18n.py:115 app/templates/base.html:246
+#: app/i18n.py:115 app/templates/base.html:252
 #: app/templates/trips/detail.html:117 app/templates/trips/form.html:153
 msgid "Supprimer"
 msgstr ""
@@ -757,14 +757,14 @@ msgid "Distance"
 msgstr ""
 
 #: app/i18n.py:122 app/templates/admin/user_trips.html:30
-#: app/templates/map.html:135 app/templates/share/trips.html:17
+#: app/templates/map.html:138 app/templates/share/trips.html:17
 #: app/templates/transfer/preview.html:59 app/templates/trips/list.html:61
 #: app/trips/forms.py:58
 msgid "Aller-retour"
 msgstr ""
 
 #: app/i18n.py:123 app/templates/admin/user_trips.html:30
-#: app/templates/map.html:135 app/templates/share/trips.html:17
+#: app/templates/map.html:138 app/templates/share/trips.html:17
 #: app/templates/trips/list.html:61 app/templates/trips/stats.html:31
 msgid "Aller simple"
 msgstr ""
@@ -793,7 +793,7 @@ msgstr ""
 msgid "Voyages passant par ce lieu"
 msgstr ""
 
-#: app/i18n.py:130 app/templates/map.html:177
+#: app/i18n.py:130 app/templates/map.html:180
 msgid "Carte des voyages"
 msgstr ""
 
@@ -891,7 +891,7 @@ msgstr ""
 msgid "Fiche du trajet %(route)s"
 msgstr ""
 
-#: app/i18n.py:153 app/templates/map.html:126
+#: app/i18n.py:153 app/templates/map.html:129
 #: app/templates/trips/calendar.html:58 app/templates/trips/stats.html:19
 msgid "À venir"
 msgstr ""
@@ -933,8 +933,8 @@ msgstr ""
 msgid "Affichage des voyages"
 msgstr ""
 
-#: app/i18n.py:164 app/templates/base.html:123 app/templates/base.html:140
-#: app/templates/base.html:142 app/templates/map.html:3
+#: app/i18n.py:164 app/templates/base.html:128 app/templates/base.html:145
+#: app/templates/base.html:147 app/templates/map.html:3
 msgid "Carte"
 msgstr ""
 
@@ -956,8 +956,8 @@ msgstr ""
 msgid "Dézoomer"
 msgstr ""
 
-#: app/i18n.py:169 app/templates/base.html:222 app/templates/map.html:16
-#: app/templates/map.html:186
+#: app/i18n.py:169 app/templates/base.html:228 app/templates/map.html:16
+#: app/templates/map.html:189
 msgid "Fermer"
 msgstr ""
 
@@ -1680,8 +1680,8 @@ msgid ""
 "frise pour sauter à n'importe quelle date."
 msgstr ""
 
-#: app/templates/about.html:75 app/templates/base.html:124
-#: app/templates/base.html:150 app/templates/base.html:152
+#: app/templates/about.html:75 app/templates/base.html:129
+#: app/templates/base.html:155 app/templates/base.html:157
 #: app/templates/trips/stats.html:4 app/templates/trips/stats.html:8
 #: app/templates/trips/transport_stats.html:62
 #: app/templates/trips/year_stats.html:9
@@ -2915,33 +2915,37 @@ msgstr ""
 msgid "Aller au contenu principal"
 msgstr ""
 
-#: app/templates/base.html:77
+#: app/templates/base.html:79
 msgid "Navigation principale"
 msgstr ""
 
-#: app/templates/base.html:83
+#: app/templates/base.html:85
 msgid "le carnet de voyages"
 msgstr ""
 
-#: app/templates/base.html:90
+#: app/templates/base.html:91 app/templates/base.html:206
+msgid "Créer ma carte"
+msgstr ""
+
+#: app/templates/base.html:95
 #, python-format
 msgid "Langue : %(lang)s"
 msgstr ""
 
-#: app/templates/base.html:94
+#: app/templates/base.html:99
 msgid "Choisir la langue"
 msgstr ""
 
-#: app/templates/base.html:108
+#: app/templates/base.html:113
 msgid "Basculer le thème clair ou sombre"
 msgstr ""
 
-#: app/templates/base.html:113
+#: app/templates/base.html:118
 msgid "Ouvrir le menu"
 msgstr ""
 
-#: app/templates/admin/users.html:17 app/templates/base.html:125
-#: app/templates/map.html:51 app/templates/map.html:146
+#: app/templates/admin/users.html:17 app/templates/base.html:130
+#: app/templates/map.html:54 app/templates/map.html:149
 #: app/templates/share/profile.html:21
 #: app/templates/trips/_stats_parts.html:139
 #: app/templates/trips/_stats_parts.html:243
@@ -2949,47 +2953,47 @@ msgstr ""
 msgid "Voyages"
 msgstr ""
 
-#: app/templates/base.html:126
+#: app/templates/base.html:131
 msgid "Bilan"
 msgstr ""
 
-#: app/templates/base.html:145 app/templates/base.html:147
+#: app/templates/base.html:150 app/templates/base.html:152
 #: app/templates/errors/404.html:32 app/templates/trips/calendar.html:7
 #: app/templates/trips/detail.html:12 app/templates/trips/list.html:4
 #: app/templates/trips/list.html:7 app/templates/trips/photos_map.html:37
 msgid "Mes voyages"
 msgstr ""
 
-#: app/templates/base.html:155 app/templates/base.html:157
+#: app/templates/base.html:160 app/templates/base.html:162
 #: app/templates/trips/photos_map.html:2
 msgid "Mes photos"
 msgstr ""
 
 #: app/templates/auth/profile.html:4 app/templates/auth/profile.html:8
-#: app/templates/base.html:171
+#: app/templates/base.html:176
 msgid "Préférences"
 msgstr ""
 
-#: app/templates/base.html:173 app/templates/share/links.html:3
+#: app/templates/base.html:178 app/templates/share/links.html:3
 #: app/templates/share/links.html:7
 msgid "Partager mes voyages"
 msgstr ""
 
-#: app/templates/base.html:175 app/templates/transfer/index.html:3
+#: app/templates/base.html:180 app/templates/transfer/index.html:3
 #: app/templates/transfer/index.html:7 app/templates/trips/list.html:11
 #: app/templates/trips/stats.html:13
 msgid "Importer / exporter"
 msgstr ""
 
 #: app/templates/admin/settings.html:20 app/templates/admin/users.html:29
-#: app/templates/base.html:178 app/templates/billing/index.html:2
+#: app/templates/base.html:183 app/templates/billing/index.html:2
 #: app/templates/billing/index.html:6 app/templates/billing/index.html:36
 #: app/templates/billing/invoices.html:7 app/templates/partials/footer.html:10
 #: app/templates/plans.html:61
 msgid "Premium"
 msgstr ""
 
-#: app/templates/base.html:181 app/templates/support/_macros.html:19
+#: app/templates/base.html:186 app/templates/support/_macros.html:19
 #: app/templates/support/index.html:5 app/templates/support/index.html:7
 #: app/templates/support/ticket.html:3
 msgid "Support"
@@ -2999,34 +3003,34 @@ msgstr ""
 #: app/templates/admin/jobs.html:2 app/templates/admin/settings.html:2
 #: app/templates/admin/subscriptions.html:2 app/templates/admin/ticket.html:3
 #: app/templates/admin/tickets.html:3 app/templates/admin/user_trips.html:3
-#: app/templates/admin/users.html:2 app/templates/base.html:184
+#: app/templates/admin/users.html:2 app/templates/base.html:189
 msgid "Administration"
 msgstr ""
 
-#: app/templates/base.html:191
+#: app/templates/base.html:196
 msgid "Déconnexion"
 msgstr ""
 
 #: app/templates/auth/login.html:3 app/templates/auth/login.html:4
-#: app/templates/base.html:199
+#: app/templates/base.html:204
 msgid "Connexion"
 msgstr ""
 
 #: app/templates/auth/login.html:25 app/templates/auth/register.html:3
-#: app/templates/auth/register.html:4 app/templates/base.html:201
+#: app/templates/auth/register.html:4 app/templates/base.html:206
 msgid "Créer un compte"
 msgstr ""
 
-#: app/templates/base.html:237
+#: app/templates/base.html:243
 msgid "Supprimer ce voyage ?"
 msgstr ""
 
-#: app/templates/base.html:240
+#: app/templates/base.html:246
 msgid "Cette action est définitive."
 msgstr ""
 
 #: app/templates/admin/settings.html:48 app/templates/admin/users.html:60
-#: app/templates/admin/users.html:116 app/templates/base.html:244
+#: app/templates/admin/users.html:116 app/templates/base.html:250
 #: app/templates/billing/withdraw.html:29
 #: app/templates/transfer/preview.html:73 app/templates/trips/form.html:157
 #: app/templates/trips/journey.html:29
@@ -4109,7 +4113,7 @@ msgstr ""
 msgid "Carte partagée"
 msgstr ""
 
-#: app/templates/map.html:15 app/templates/map.html:223
+#: app/templates/map.html:15 app/templates/map.html:226
 msgid "Voyages et filtres"
 msgstr ""
 
@@ -4118,166 +4122,166 @@ msgstr ""
 msgid "Vous consultez ces voyages en lecture seule."
 msgstr ""
 
-#: app/templates/map.html:31 app/templates/trips/list.html:29
+#: app/templates/map.html:34 app/templates/trips/list.html:29
 #: app/templates/trips/stats.html:172
 msgid "Année"
 msgstr ""
 
-#: app/templates/map.html:32 app/templates/trips/list.html:33
+#: app/templates/map.html:35 app/templates/trips/list.html:33
 msgid "Tout"
 msgstr ""
 
-#: app/templates/map.html:43
+#: app/templates/map.html:46
 #, python-format
 msgid "Tableau de bord %(year)s"
 msgstr ""
 
-#: app/templates/map.html:45
+#: app/templates/map.html:48
 msgid "Tableau de bord, toutes années"
 msgstr ""
 
-#: app/templates/map.html:56 app/templates/share/profile.html:22
+#: app/templates/map.html:59 app/templates/share/profile.html:22
 #: app/templates/trips/_stats_parts.html:140
 #: app/templates/trips/_stats_parts.html:273
 #: app/templates/trips/transport_stats.html:84
 msgid "Distance estimée"
 msgstr ""
 
-#: app/templates/map.html:61 app/templates/share/profile.html:23
+#: app/templates/map.html:64 app/templates/share/profile.html:23
 #: app/templates/trips/_stats_parts.html:143
 #: app/templates/trips/_stats_parts.html:274
 msgid "Pays et territoires"
 msgstr ""
 
-#: app/templates/map.html:66 app/templates/trips/_stats_parts.html:145
+#: app/templates/map.html:69 app/templates/trips/_stats_parts.html:145
 #: app/templates/trips/_stats_parts.html:245
 #: app/templates/trips/_stats_parts.html:277 app/templates/trips/detail.html:62
 msgid "CO₂ estimé"
 msgstr ""
 
-#: app/templates/map.html:71 app/trips/stats.py:104
+#: app/templates/map.html:74 app/trips/stats.py:104
 msgid "Prochain départ"
 msgstr ""
 
-#: app/templates/map.html:75
+#: app/templates/map.html:78
 msgid "Répartition par mode de transport"
 msgstr ""
 
-#: app/templates/map.html:80
+#: app/templates/map.html:83
 msgid "Filtres"
 msgstr ""
 
-#: app/templates/map.html:83
+#: app/templates/map.html:86
 msgid "Réinitialiser"
 msgstr ""
 
-#: app/templates/map.html:87
+#: app/templates/map.html:90
 msgid "Période de départ"
 msgstr ""
 
-#: app/templates/map.html:90
+#: app/templates/map.html:93
 msgid "Du"
 msgstr ""
 
-#: app/templates/map.html:94
+#: app/templates/map.html:97
 msgid "Au"
 msgstr ""
 
-#: app/templates/map.html:101
+#: app/templates/map.html:104
 msgid "Modes de transport"
 msgstr ""
 
-#: app/templates/map.html:114 app/templates/trips/detail.html:65
+#: app/templates/map.html:117 app/templates/trips/detail.html:65
 #: app/trips/forms.py:30
 msgid "Étiquettes"
 msgstr ""
 
-#: app/templates/map.html:124
+#: app/templates/map.html:127
 msgid "Voyages passés ou à venir"
 msgstr ""
 
-#: app/templates/map.html:126
+#: app/templates/map.html:129
 msgid "Passés"
 msgstr ""
 
-#: app/templates/admin/tickets.html:10 app/templates/map.html:126
-#: app/templates/map.html:135
+#: app/templates/admin/tickets.html:10 app/templates/map.html:129
+#: app/templates/map.html:138
 msgid "Tous"
 msgstr ""
 
-#: app/templates/map.html:133
+#: app/templates/map.html:136
 msgid "Type de voyage"
 msgstr ""
 
-#: app/templates/map.html:149
+#: app/templates/map.html:152
 msgid "Trier par"
 msgstr ""
 
-#: app/templates/map.html:152
+#: app/templates/map.html:155
 msgid "Plus récents"
 msgstr ""
 
-#: app/templates/map.html:153
+#: app/templates/map.html:156
 msgid "Plus anciens"
 msgstr ""
 
-#: app/templates/map.html:154
+#: app/templates/map.html:157
 msgid "Plus longs"
 msgstr ""
 
-#: app/templates/map.html:155
+#: app/templates/map.html:158
 msgid "Plus courts"
 msgstr ""
 
-#: app/templates/map.html:156
+#: app/templates/map.html:159
 msgid "Origine (A → Z)"
 msgstr ""
 
-#: app/templates/map.html:157
+#: app/templates/map.html:160
 msgid "Destination (A → Z)"
 msgstr ""
 
-#: app/templates/map.html:189
+#: app/templates/map.html:192
 #, python-format
 msgid "Bienvenue sur %(site)s !"
 msgstr ""
 
-#: app/templates/map.html:191
+#: app/templates/map.html:194
 msgid ""
 "Votre carte est encore vide. Pour la remplir, choisissez par où commencer"
 " :"
 msgstr ""
 
-#: app/templates/map.html:195
+#: app/templates/map.html:198
 msgid "Ajouter un trajet"
 msgstr ""
 
-#: app/templates/map.html:196
+#: app/templates/map.html:199
 msgid "Départ, arrivée, date et mode de transport."
 msgstr ""
 
-#: app/templates/map.html:199
+#: app/templates/map.html:202
 msgid "Importer votre historique"
 msgstr ""
 
-#: app/templates/map.html:200
+#: app/templates/map.html:203
 msgid "Flighty, myFlightradar24, CSV, GeoJSON, GPX ou cartes Apple Wallet."
 msgstr ""
 
-#: app/templates/map.html:204
+#: app/templates/map.html:207
 msgid "Transférer vos réservations"
 msgstr ""
 
-#: app/templates/map.html:205
+#: app/templates/map.html:208
 #, python-format
 msgid "Envoyez vos confirmations de vol ou de train à %(address)s."
 msgstr ""
 
-#: app/templates/map.html:210
+#: app/templates/map.html:213
 msgid "Indiquer votre domicile"
 msgstr ""
 
-#: app/templates/map.html:211
+#: app/templates/map.html:214
 msgid "Pour compter vos jours loin de la maison et vos nuits à l'étranger."
 msgstr ""
 
@@ -4504,6 +4508,18 @@ msgstr ""
 msgid ""
 "Cette page n'a pas encore été consultée sur cet appareil. Les pages déjà "
 "ouvertes (carte, liste, statistiques) restent disponibles sans connexion."
+msgstr ""
+
+#: app/templates/share/_signup.html:5
+msgid "Et vous, quels pays avez-vous visités ?"
+msgstr ""
+
+#: app/templates/share/_signup.html:6
+msgid "Retrouvez tous vos voyages sur une carte, avec vos statistiques."
+msgstr ""
+
+#: app/templates/share/_signup.html:9
+msgid "Créer ma carte, c'est gratuit"
 msgstr ""
 
 #: app/templates/share/links.html:9

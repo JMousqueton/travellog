@@ -39,6 +39,7 @@
   stays direct, with a password.
   From their preferences, users can change their password (which signs out their other sessions) or delete
   their account. Forgotten password: single-use reset link by email.
+- Shared pages invite visitors who are not signed in to create their own map (hidden when registration is closed).
 - Read-only share links (one free, unlimited with Premium), with optional expiry and the date they were last viewed. Visitors get their own
   menu: Map, Statistics (since the beginning, one card per year, badges), Trips (list grouped by journey, if
   the link allows it) and Review. Upcoming trips are hidden by default (they reveal when you're away); an

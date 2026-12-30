@@ -74,17 +74,22 @@
 <body class="{% block body_class %}page{% endblock %}" data-authenticated="{{ 'true' if current_user.is_authenticated else 'false' }}">
   <a class="visually-hidden-focusable skip-link" href="#main">{{ _("Aller au contenu principal") }}</a>
 
+  {# Visiteur d'une page partagée (pas d'une page d'erreur : `code`) : invitation à créer un compte. #}
+  {% set invite = (request.endpoint or '').startswith('share.') and not code and not current_user.is_authenticated and registration_open() %}
   <nav class="navbar navbar-expand-lg app-navbar sticky-top" aria-label="{{ _('Navigation principale') }}">
     <div class="container-fluid px-3 px-lg-4">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('trips.index') }}">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('trips.index') }}"{% if invite %} aria-label="{{ config.SITE_NAME }}"{% endif %}>
         <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-earth-europe"></i></span>
-        <span class="brand-text d-flex flex-column">
+        <span class="brand-text {{ 'd-none d-sm-flex' if invite else 'd-flex' }} flex-column">
           <span class="fw-semibold">{{ config.SITE_NAME }}</span>
           <span class="brand-tagline">{{ _("le carnet de voyages") }}</span>
         </span>
       </a>
 
       <div class="d-flex align-items-center gap-1 order-lg-last ms-auto ms-lg-2">
+        {% if invite %}
+        <a class="btn btn-primary btn-sm rounded-pill px-2 px-sm-3 text-nowrap d-lg-none" href="{{ url_for('auth.register') }}">{{ _("Créer ma carte") }}</a>
+        {% endif %}
         <div class="dropdown">
           <button class="btn btn-icon dropdown-toggle no-caret" type="button" data-bs-toggle="dropdown"
                   aria-expanded="false" aria-label="{{ _('Langue : %(lang)s', lang=LANGUAGES[current_locale].name) }}">
@@ -195,10 +200,10 @@
           </div>
         </div>
         {% else %}
-        <div class="ms-auto d-flex flex-column flex-lg-row gap-2 py-2 py-lg-0">
+        <div class="ms-auto d-flex flex-column flex-lg-row gap-2 align-items-lg-center py-2 py-lg-0">
           <a class="btn btn-link nav-link" href="{{ url_for('auth.login') }}">{{ _("Connexion") }}</a>
           {% if registration_open() %}
-          <a class="btn btn-primary btn-sm rounded-pill px-3" href="{{ url_for('auth.register') }}">{{ _("Créer un compte") }}</a>
+          <a class="btn btn-primary btn-sm rounded-pill px-3" href="{{ url_for('auth.register') }}">{{ _("Créer ma carte") if invite else _("Créer un compte") }}</a>
           {% endif %}
         </div>
         {% endif %}
@@ -208,6 +213,7 @@
 
   <main id="main" tabindex="-1" class="{% block main_class %}container py-4 py-lg-5{% endblock %}">
     {% block content %}{% endblock %}
+    {% if invite and request.endpoint != 'share.view' %}{% with compact = False %}{% include "share/_signup.html" %}{% endwith %}{% endif %}
   </main>
   {% block footer %}{% include "partials/footer.html" %}{% endblock %}
 

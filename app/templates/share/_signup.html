@@ -1,0 +1,11 @@
+{# Invitation à créer un compte, pour les visiteurs d'une page partagée (jamais pour un utilisateur connecté). #}
+<aside class="signup-invite card shadow-soft {{ 'signup-invite-compact mb-4' if compact else 'mt-5 mx-auto' }}"{% if not compact %} style="max-width: 46rem"{% endif %} aria-labelledby="signupInvite">
+  <div class="card-body {{ 'p-3' if compact else 'p-4 d-flex flex-column flex-md-row align-items-md-center gap-3' }}">
+    <div class="flex-grow-1">
+      <h2 class="{{ 'h6' if compact else 'h5' }} fw-semibold mb-1" id="signupInvite">{{ _("Et vous, quels pays avez-vous visités ?") }}</h2>
+      <p class="text-body-secondary {{ 'small mb-2' if compact else 'mb-0' }}">{{ _("Retrouvez tous vos voyages sur une carte, avec vos statistiques.") }}</p>
+    </div>
+    <a class="btn btn-primary {{ 'btn-sm px-3' if compact else 'px-4' }} rounded-pill text-nowrap" href="{{ url_for('auth.register') }}">
+      <i class="fa-solid fa-map-location-dot me-1" aria-hidden="true"></i>{{ _("Créer ma carte, c'est gratuit") }}</a>
+  </div>
+</aside>

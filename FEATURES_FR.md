@@ -44,6 +44,7 @@
   l'inscription reste directe avec mot de passe.
   Depuis ses préférences, chacun peut changer son mot de passe (ce qui déconnecte ses autres sessions)
   ou supprimer son compte. Mot de passe oublié : lien de réinitialisation par e-mail, à usage unique.
+- Les pages partagées invitent les visiteurs non connectés à créer leur propre carte (masqué si les inscriptions sont fermées).
 - Liens de partage en lecture seule (un gratuit, illimités avec Premium), avec expiration facultative et date de dernière consultation. Le
   visiteur a son propre menu : Carte, Statistiques (depuis le début, une carte par année, badges), Voyages
   (liste regroupée par voyage, si le lien le prévoit) et Bilan. Les voyages à venir sont masqués par défaut
